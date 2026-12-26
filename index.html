@@ -35,7 +35,16 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .topbar-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .topbar-links a,
+    .topbar-status {
+      white-space: nowrap;
+    }
     .topbar-status { color: #9fb0c7; }
 
     header.masthead {
@@ -76,6 +85,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
     .showcase-badge {
       background: var(--accent);
@@ -101,7 +111,7 @@
     .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 12px;
       border-bottom: 2px solid var(--ink);
       padding-bottom: 6px;
@@ -128,7 +138,7 @@
       flex-direction: column;
       flex: 1;
     }
-    .side-card img { width: 100%; height: 138px; object-fit: cover; display: block; }
+    .side-card img { width: 100%; height: 138px; object-fit: cover; display: block; background: #1c222d; }
     .side-card-body { padding: 10px 12px; }
     .side-card-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
     .side-card-cat { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -157,6 +167,7 @@
       height: 100%;
       border: 0;
       display: block;
+      object-fit: cover;
     }
     .stage-caption {
       padding: 12px 14px;
@@ -192,19 +203,24 @@
 
     .toolbar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       flex-wrap: wrap;
+      max-width: 100%;
     }
-    .toolbar input, .toolbar select, .toolbar button {
+    .toolbar input,
+    .toolbar select,
+    .toolbar button {
       padding: 7px 10px;
       border: 1px solid var(--line);
       border-radius: 5px;
       background: var(--paper);
       color: var(--ink);
       font-size: 13px;
+      max-width: 100%;
     }
-    .toolbar button { cursor: pointer; font-weight: 600; }
+    .toolbar input { min-width: 160px; flex: 1 1 180px; }
+    .toolbar button { cursor: pointer; font-weight: 600; white-space: nowrap; }
 
     .cards-grid {
       display: grid;
@@ -219,7 +235,7 @@
       display: flex;
       flex-direction: column;
     }
-    .card img { width: 100%; height: 156px; object-fit: cover; display: block; }
+    .card img { width: 100%; height: 156px; object-fit: cover; display: block; background: #1c222d; }
     .card-body { padding: 10px 12px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
     .card-cat { font-size: 10px; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
     .card-title { font-size: 14px; font-weight: 700; line-height: 1.3; flex: 1; }
@@ -305,223 +321,4 @@
             <div style="font-size:12px;color:#cbd5e1">Tüm yayın hatları ve kontrol paneli</div>
           </div>
         </div>
-        <a class="showcase-cta" href="./panel.html">Panel →</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <div class="section-head">
-      <div class="section-title">ANA MASAL SAHNESİ</div>
-      <div class="section-note">Sol veya sağdaki masallara tıkla; YouTube videosu sahnede açılır</div>
-    </div>
-
-    <div class="portal-grid">
-      <div class="side-col" id="leftCol"></div>
-
-      <section class="stage">
-        <div class="stage-hero" id="stageHero"></div>
-        <div class="stage-caption">
-          <div>
-            <div class="stage-tag" id="stageCat">Destan</div>
-            <div class="stage-title" id="stageTitle">Yükleniyor...</div>
-            <div class="stage-sub" id="stageSub">Talezon TV</div>
-          </div>
-          <a class="yt-btn" id="stageYtLink" href="https://youtube.com/@talezontv" target="_blank" rel="noopener">YouTube'da Aç →</a>
-        </div>
-      </section>
-
-      <div class="side-col" id="rightCol"></div>
-    </div>
-
-    <div id="tum-masallar" class="section-head" style="margin-top:28px">
-      <div class="section-title">YOUTUBE'DAKİ DİĞER MASALLAR (<span id="trackCount">0</span>)</div>
-      <div class="toolbar">
-        <input id="searchInput" type="search" placeholder="Masal ara..." />
-        <select id="catSelect">
-          <option value="">Tüm Kategoriler</option>
-          <option value="Şarkılı Masal">Şarkılı Masal</option>
-          <option value="Destan">Destan</option>
-          <option value="Mizah">Mizah</option>
-        </select>
-        <button id="btnRefreshData" type="button">Veriyi Yenile</button>
-        <button id="btnFullReload" type="button">Sayfayı Yenile</button>
-        <select id="refreshInterval">
-          <option value="0">Oto: Kapalı</option>
-          <option value="60">Oto: 60 sn</option>
-          <option value="300" selected>Oto: 5 dk</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="cards-grid" id="cardsGrid"></div>
-
-    <div class="quick-strip" id="quickStrip"></div>
-  </main>
-
-  <script>
-    const state = {
-      tracks: [],
-      activeIndex: 0,
-      timerId: null
-    };
-
-    const el = (id) => document.getElementById(id);
-
-    function extractYtId(track) {
-      if (track.youtube_id) return String(track.youtube_id).trim();
-      const m = String(track.url || "").match(/(?:v=|\/|youtu\.be\/)([0-9A-Za-z_-]{11})/);
-      return m ? m[1] : "";
-    }
-
-    function coverUrl(track) {
-      if (track.cover) return track.cover;
-      const id = extractYtId(track);
-      return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "";
-    }
-
-    function setStatus(msg) {
-      el("refreshStatus").textContent = msg;
-    }
-
-    function renderStage(index) {
-      if (!state.tracks.length) return;
-      state.activeIndex = Math.max(0, Math.min(index, state.tracks.length - 1));
-      const t = state.tracks[state.activeIndex];
-      const ytId = extractYtId(t);
-      const url = t.url || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : "https://youtube.com/@talezontv");
-
-      el("stageCat").textContent = t.category || "Şarkılı Masal";
-      el("stageTitle").textContent = t.title || "Başlıksız";
-      el("stageSub").textContent = t.channel || "Talezon TV";
-      el("stageYtLink").href = url;
-
-      if (ytId) {
-        el("stageHero").innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen loading="lazy" title="${(t.title || "").replace(/"/g, "&quot;")}"></iframe>`;
-      } else {
-        el("stageHero").innerHTML = `<img src="${coverUrl(t)}" alt="" />`;
-      }
-    }
-
-    function sideCardHtml(track, idx) {
-      return `
-        <div class="side-card" onclick="window.talezonSelect(${idx})">
-          <img src="${coverUrl(track)}" alt="" loading="lazy" />
-          <div class="side-card-body">
-            <div class="side-card-title">${track.title || ""}</div>
-            <div class="side-card-cat">${track.category || ""}</div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderSideCols() {
-      const list = state.tracks;
-      const left = [0, 1].filter((i) => list[i]).map((i) => sideCardHtml(list[i], i)).join("");
-      const right = [2, 3].filter((i) => list[i]).map((i) => sideCardHtml(list[i], i)).join("");
-      el("leftCol").innerHTML = left;
-      el("rightCol").innerHTML = right;
-    }
-
-    function renderCards() {
-      const q = el("searchInput").value.trim().toLowerCase();
-      const cat = el("catSelect").value;
-      const filtered = state.tracks
-        .map((t, idx) => ({ t, idx }))
-        .filter(({ t }) => {
-          const okCat = !cat || (t.category || "") === cat;
-          const okQ = !q || (t.title || "").toLowerCase().includes(q) || (t.category || "").toLowerCase().includes(q);
-          return okCat && okQ;
-        });
-
-      el("trackCount").textContent = filtered.length;
-      el("cardsGrid").innerHTML = filtered.map(({ t, idx }) => {
-        const ytId = extractYtId(t);
-        const url = t.url || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : "https://youtube.com/@talezontv");
-        return `
-          <article class="card">
-            <img src="${coverUrl(t)}" alt="" loading="lazy" />
-            <div class="card-body">
-              <div class="card-cat">${t.category || "Şarkılı Masal"}</div>
-              <div class="card-title">${t.title || ""}</div>
-              <div class="card-actions">
-                <button class="btn-stage" type="button" onclick="window.talezonSelect(${idx})">Sahneye Al</button>
-                <a class="link-yt" href="${url}" target="_blank" rel="noopener">YouTube →</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function renderQuickStrip() {
-      const presets = [
-        { label: "▶ Destanlar", cat: "Destan", idx: 4 },
-        { label: "▶ Yılbaşı Seçkisi", cat: "Şarkılı Masal", idx: 0 },
-        { label: "▶ Müzikal Masallar", cat: "Şarkılı Masal", idx: 2 },
-        { label: "▶ Kanalı Aç", url: "https://youtube.com/@talezontv" }
-      ];
-      el("quickStrip").innerHTML = presets.map((p) => {
-        const sample = state.tracks[p.idx] || state.tracks[0] || {};
-        if (p.url) {
-          return `<a class="quick-item" href="${p.url}" target="_blank" rel="noopener"><img src="${coverUrl(sample)}" alt="" /><span>${p.label}</span></a>`;
-        }
-        return `<div class="quick-item" onclick="window.talezonFilterCat('${p.cat}')"><img src="${coverUrl(sample)}" alt="" /><span>${p.label}</span></div>`;
-      }).join("");
-    }
-
-    window.talezonSelect = (idx) => {
-      renderStage(idx);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    window.talezonFilterCat = (cat) => {
-      el("catSelect").value = cat;
-      renderCards();
-      el("tum-masallar").scrollIntoView({ behavior: "smooth" });
-    };
-
-    function applyData(data) {
-      const raw = Array.isArray(data) ? data : (data.tracks || []);
-      state.tracks = raw;
-      renderSideCols();
-      renderStage(state.activeIndex);
-      renderCards();
-      renderQuickStrip();
-    }
-
-    async function refreshTracks() {
-      try {
-        const res = await fetch(`./talezon_tracks.json?v=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        applyData(data);
-        setStatus(`Güncel: ${new Date().toLocaleTimeString("tr-TR")}`);
-      } catch (err) {
-        setStatus(`JSON hatası: ${err.message}`);
-      }
-    }
-
-    function setupTimer() {
-      if (state.timerId) clearInterval(state.timerId);
-      const sec = Number(el("refreshInterval").value);
-      if (sec > 0) {
-        state.timerId = setInterval(refreshTracks, sec * 1000);
-      }
-    }
-
-    el("dateLine").textContent = new Date().toLocaleDateString("tr-TR", {
-      weekday: "long", day: "numeric", month: "long", year: "numeric"
-    }) + " · Talezon Masal & Anlatı Portalı";
-
-    el("searchInput").addEventListener("input", renderCards);
-    el("catSelect").addEventListener("change", renderCards);
-    el("btnRefreshData").addEventListener("click", refreshTracks);
-    el("btnFullReload").addEventListener("click", () => location.reload());
-    el("refreshInterval").addEventListener("change", setupTimer);
-
-    refreshTracks();
-    setupTimer();
-  </script>
-</body>
-</html>
+        <a
