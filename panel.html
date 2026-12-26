@@ -1,322 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Talezon Kontrol Paneli</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: system-ui, -apple-system, sans-serif;
-      background: #0d1117; color: #e6edf3;
-    }
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 20px; background: #161b22; border-bottom: 1px solid #30363d;
-    }
-    header h1 { margin: 0; font-size: 18px; color: #58a6ff; letter-spacing: 1px; }
-    .btn {
-      padding: 8px 14px; border: 1px solid #30363d; border-radius: 6px;
-      background: #21262d; color: #e6edf3; cursor: pointer; font-weight: 600;
-    }
-    .btn:hover { background: #30363d; }
-    .btn-primary { background: #238636; border-color: #2ea043; }
-    .btn-primary:hover { background: #2ea043; }
-    .btn-danger { background: #b62324; border-color: #da3633; }
-    .grid {
-      display: grid; grid-template-columns: 280px 1fr 380px;
-      height: calc(100vh - 57px);
-    }
-    .col { padding: 16px; overflow-y: auto; border-right: 1px solid #30363d; }
-    .col:last-child { border-right: none; }
-    .track-item {
-      display: flex; flex-direction: column; gap: 8px;
-      padding: 10px; background: #161b22; border: 1px solid #30363d;
-      border-radius: 8px; margin-bottom: 8px;
-    }
-    .track-top { display: flex; gap: 10px; align-items: center; }
-    .track-item img {
-      width: 56px; height: 42px; object-fit: cover;
-      border-radius: 6px; flex-shrink: 0; background: #0d1117;
-    }
-    .track-info { flex: 1; min-width: 0; }
-    .track-info b {
-      display: block; font-size: 13px; white-space: nowrap;
-      overflow: hidden; text-overflow: ellipsis;
-    }
-    .track-info small { color: #8b949e; font-size: 11px; display: block; }
-    .track-actions { display: flex; gap: 6px; }
-    .track-actions .btn { flex: 1; padding: 5px 8px; font-size: 12px; }
-    label { display: block; font-size: 12px; color: #8b949e; margin: 12px 0 4px; }
-    input[type="text"], select, textarea {
-      width: 100%; padding: 8px 10px; border-radius: 6px;
-      border: 1px solid #30363d; background: #0d1117; color: #e6edf3; font-family: inherit;
-    }
-    textarea { min-height: 160px; resize: vertical; line-height: 1.5; }
-    .file-box {
-      padding: 10px; border: 1px solid #30363d; border-radius: 6px;
-      background: #161b22; margin-top: 4px;
-    }
-    .preview-card {
-      background: #161b22; border: 1px solid #30363d; border-radius: 12px; overflow: hidden;
-    }
-    .preview-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0d1117; display: block; }
-    .preview-body { padding: 14px; }
-    .preview-title { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
-    .preview-sub { color: #8b949e; font-size: 13px; margin-bottom: 10px; }
-    .preview-yt { font-size: 12px; color: #58a6ff; word-break: break-all; margin-bottom: 10px; }
-    .preview-lyrics {
-      white-space: pre-wrap; font-size: 13px; line-height: 1.6;
-      color: #c9d1d9; border-top: 1px solid #30363d; padding-top: 12px; margin-top: 12px;
-    }
-    #msg { font-size: 12px; color: #7ee787; margin-left: 12px; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 24px; background: #f6f3ec; color: #181d26; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    button, input, select { padding: 8px 10px; border-radius: 6px; border: 1px solid #c9c3b5; background: #fff; color: #181d26; font-size: 13px; }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: #141820; color: #fff; border-color: #141820; }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+    .card { background: #fffdf9; border: 1px solid #ded8cb; border-radius: 8px; padding: 14px; }
+    label { display: block; font-size: 12px; margin-top: 10px; color: #4a5260; }
+    input[type="text"], input[type="url"], input:not([type]), select { width: 100%; box-sizing: border-box; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ece8de; vertical-align: middle; }
+    .actions { display: flex; gap: 6px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>TALEZON — KONTROL PANELİ</h1>
-      <span id="msg"></span>
-    </div>
-    <div>
-      <button class="btn" onclick="resetForm()">+ Yeni Masal</button>
-      <button class="btn btn-primary" onclick="publishGit()">GitHub'a Yayınla</button>
-    </div>
-  </header>
+  <h1>Talezon Kontrol Paneli</h1>
+  <div class="bar">
+    <button id="btnReloadJson" type="button">JSON'u Yeniden Yükle</button>
+    <button id="btnImportJson" type="button">Yerel JSON Yükle</button>
+    <input id="fileInput" type="file" accept=".json,application/json" style="display:none" />
+    <button id="btnExportJson" class="primary" type="button">talezon_tracks.json İndir</button>
+    <a href="./index.html" style="margin-left:4px;font-weight:700;color:#b83b2a;text-decoration:none">Vitrini Aç →</a>
+    <select id="autoRefreshSec">
+      <option value="0">Oto-yenileme: Kapalı</option>
+      <option value="60">Her 60 sn</option>
+      <option value="300" selected>Her 5 dk</option>
+    </select>
+    <span id="statusText">Hazır</span>
+  </div>
 
   <div class="grid">
-    <div class="col">
-      <h3 style="margin-top:0">Kayıtlar (<span id="count">0</span>)</h3>
-      <div id="trackList"></div>
-    </div>
-
-    <div class="col">
-      <h3 style="margin-top:0">Ekle / Düzenle</h3>
-      <input type="hidden" id="existing_cover" />
-      <input type="hidden" id="existing_audio" />
-
-      <label>Kısa Ad / Dosya Adı (boşluksuz, örn: oguz_kagan_destani)</label>
-      <input type="text" id="slug" oninput="updatePreview()" />
-
-      <label>Başlık</label>
-      <input type="text" id="title" oninput="updatePreview()" />
-
-      <label>Kategori</label>
-      <select id="category" onchange="updatePreview()">
-        <option value="Şarkılı Masal">Şarkılı Masal</option>
-        <option value="Destan">Destan</option>
-        <option value="Mizah">Mizah</option>
-      </select>
-
-      <label>Tür / Katman</label>
-      <select id="kind" onchange="updatePreview()">
-        <option value="main">Ana Masal</option>
-        <option value="short">Kısa Kesit (Shorts)</option>
-      </select>
-
-      <label>Alt Başlık</label>
-      <input type="text" id="subtitle" placeholder="Örn: Talezon TV" oninput="updatePreview()" />
-
-      <label>Süre (isteğe bağlı)</label>
-      <input type="text" id="duration" placeholder="5:20" oninput="updatePreview()" />
-
-      <label>YouTube Linki</label>
-      <input type="text" id="youtube" placeholder="https://www.youtube.com/watch?v=..." oninput="updatePreview()" />
-
-      <label>Kapak Görseli (isteğe bağlı, boşsa YouTube kapağı kullanılır)</label>
-      <div class="file-box">
-        <input type="file" id="coverFile" accept="image/*" onchange="handleCover(this)" />
+    <form id="trackForm" class="card">
+      <h3 style="margin:0">Masal Ekle / Güncelle</h3>
+      <input type="hidden" id="editIndex" value="-1" />
+      <label>Başlık <input id="title" required placeholder="Şarkılı Masal: ..." /></label>
+      <label>Kategori
+        <select id="category">
+          <option>Şarkılı Masal</option>
+          <option>Destan</option>
+          <option>Mizah</option>
+        </select>
+      </label>
+      <label>Kanal Adı <input id="channel" value="Talezon TV" /></label>
+      <label>YouTube URL veya ID <input id="youtube" required placeholder="https://youtu.be/... veya 11 karakter ID" /></label>
+      <label>Kapak Görseli URL <input id="cover" placeholder="Boş bırakılırsa YouTube kapağı kullanılır" /></label>
+      <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="featured" /> Ana Sahne Önceliği (En üste taşı)</label>
+      <div class="bar" style="margin-top:14px">
+        <button class="primary" type="submit">Kaydet</button>
+        <button id="btnReset" type="button">Temizle</button>
       </div>
+    </form>
 
-      <label>Ses Dosyası (isteğe bağlı)</label>
-      <div class="file-box">
-        <input type="file" id="audioFile" accept="audio/*" onchange="handleAudio(this)" />
-      </div>
-
-      <label>Anlatı / Söz Notları</label>
-      <textarea id="lyrics" placeholder="Masal özeti veya notları buraya yaz..." oninput="updatePreview()"></textarea>
-
-      <div style="margin-top:14px; display:flex; gap:8px;">
-        <button class="btn btn-primary" onclick="saveTrack()">Kaydet</button>
-        <button class="btn" onclick="resetForm()">Temizle</button>
-      </div>
-    </div>
-
-    <div class="col">
-      <h3 style="margin-top:0">Canlı Önizleme</h3>
-      <div class="preview-card">
-        <img id="prevImg" src="" alt="Kapak önizleme" />
-        <div class="preview-body">
-          <div class="preview-title" id="prevTitle">Başlık</div>
-          <div class="preview-sub" id="prevSub">Şarkılı Masal • Ana Masal • 0:00</div>
-          <div class="preview-yt" id="prevYt"></div>
-          <div class="preview-lyrics" id="prevLyrics">Notlar burada görünecek...</div>
-        </div>
-      </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px">Kayıtlı Masallar (<span id="count">0</span>)</h3>
+      <table>
+        <thead><tr><th>#</th><th>Başlık</th><th>Kategori</th><th>İşlem</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
-    let coverB64 = "", coverName = "", audioB64 = "", audioName = "", tracksCache = [];
+    let tracks = [];
+    let timer = null;
+    const statusEl = document.getElementById("statusText");
+    const rowsEl = document.getElementById("rows");
 
-    function extractYtId(url) {
-      if (!url) return "";
-      const m = url.match(/(?:v=|\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      return m ? m[1] : "";
-    }
+    const extractYtId = (v) => {
+      const m = String(v || "").match(/(?:v=|\/|youtu\.be\/)([0-9A-Za-z_-]{11})/);
+      return m ? m[1] : String(v || "").trim();
+    };
 
-    function getCoverSrc(t) {
-      if (t.cover) return t.cover;
-      const id = t.yt_id || extractYtId(t.youtube || "");
-      return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "";
-    }
+    const setStatus = (msg) => { statusEl.textContent = msg; };
 
-    async function loadTracks() {
-      const res = await fetch("/api/tracks");
-      const tracks = await res.json();
-      tracksCache = tracks;
+    const escapeHtml = (s) => String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    const render = () => {
       document.getElementById("count").textContent = tracks.length;
-      const list = document.getElementById("trackList");
-      list.innerHTML = "";
-      tracks.forEach((t, i) => {
-        const div = document.createElement("div");
-        div.className = "track-item";
-        const imgSrc = getCoverSrc(t);
-        div.innerHTML = `
-          <div class="track-top">
-            <img src="${imgSrc}" onerror="this.style.display='none'" />
-            <div class="track-info">
-              <b>${t.title || t.slug}</b>
-              <small>${t.category || ''} • ${t.kind === 'short' ? 'Shorts' : 'Ana Masal'}</small>
+      rowsEl.innerHTML = tracks.map((t, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${escapeHtml(t.title)}</td>
+          <td>${escapeHtml(t.category)}</td>
+          <td>
+            <div class="actions">
+              <button type="button" onclick="window.moveTrack(${i}, -1)">↑</button>
+              <button type="button" onclick="window.moveTrack(${i}, 1)">↓</button>
+              <button type="button" onclick="window.editTrack(${i})">Düzenle</button>
+              <button type="button" onclick="window.deleteTrack(${i})">Sil</button>
             </div>
-          </div>
-          <div class="track-actions">
-            <button class="btn" onclick="editTrack(tracksCache[${i}])">Düzenle</button>
-            <button class="btn btn-danger" onclick="deleteTrack('${t.slug}')">Sil</button>
-          </div>
-        `;
-        list.appendChild(div);
-      });
-    }
+          </td>
+        </tr>
+      `).join("");
+    };
 
-    function editTrack(t) {
-      document.getElementById("slug").value = t.slug || "";
+    window.moveTrack = (i, delta) => {
+      const j = i + delta;
+      if (j < 0 || j >= tracks.length) return;
+      [tracks[i], tracks[j]] = [tracks[j], tracks[i]];
+      render();
+      setStatus("Sıralama değişti; JSON indirip depoya at.");
+    };
+
+    window.editTrack = (i) => {
+      const t = tracks[i];
+      document.getElementById("editIndex").value = i;
       document.getElementById("title").value = t.title || "";
       document.getElementById("category").value = t.category || "Şarkılı Masal";
-      document.getElementById("kind").value = t.kind || "main";
-      document.getElementById("subtitle").value = t.subtitle || "";
-      document.getElementById("duration").value = t.duration || "";
-      document.getElementById("youtube").value = t.youtube || "";
-      document.getElementById("lyrics").value = t.lyrics_text || "";
-      document.getElementById("existing_cover").value = t.cover || "";
-      document.getElementById("existing_audio").value = t.audio || "";
-      coverB64 = ""; audioB64 = "";
-      updatePreview();
-    }
+      document.getElementById("channel").value = t.channel || "Talezon TV";
+      document.getElementById("youtube").value = t.youtube_id || t.url || "";
+      document.getElementById("cover").value = t.cover || "";
+      document.getElementById("featured").checked = false;
+    };
 
-    function resetForm() {
-      ["slug","title","subtitle","duration","youtube","lyrics","existing_cover","existing_audio"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      document.getElementById("category").value = "Şarkılı Masal";
-      document.getElementById("kind").value = "main";
-      document.getElementById("coverFile").value = "";
-      document.getElementById("audioFile").value = "";
-      coverB64 = ""; audioB64 = "";
-      updatePreview();
-    }
+    window.deleteTrack = (i) => {
+      tracks.splice(i, 1);
+      render();
+      setStatus("Kayıt silindi; JSON indirip depoya at.");
+    };
 
-    function handleCover(input) {
-      const file = input.files[0];
-      if (!file) return;
-      coverName = file.name;
-      const reader = new FileReader();
-      reader.onload = e => {
-        coverB64 = e.target.result;
-        updatePreview();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleAudio(input) {
-      const file = input.files[0];
-      if (!file) return;
-      audioName = file.name;
-      const reader = new FileReader();
-      reader.onload = e => { audioB64 = e.target.result; };
-      reader.readAsDataURL(file);
-    }
-
-    function updatePreview() {
-      document.getElementById("prevTitle").textContent = document.getElementById("title").value || "Başlık";
-      const cat = document.getElementById("category").value || "Şarkılı Masal";
-      const kind = document.getElementById("kind").value === "short" ? "Shorts" : "Ana Masal";
-      const dur = document.getElementById("duration").value || "0:00";
-      document.getElementById("prevSub").textContent = `${cat} • ${kind} • ${dur}`;
-
-      const yt = document.getElementById("youtube").value.trim();
-      const ytId = extractYtId(yt);
-      document.getElementById("prevYt").textContent = yt || "";
-
-      const existingCov = document.getElementById("existing_cover").value;
-      const img = document.getElementById("prevImg");
-      const src = coverB64 || existingCov || (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : "");
-      img.src = src;
-      img.style.display = src ? "block" : "none";
-
-      document.getElementById("prevLyrics").textContent = document.getElementById("lyrics").value || "Notlar burada görünecek...";
-    }
-
-    async function saveTrack() {
-      const slug = document.getElementById("slug").value.trim();
-      const title = document.getElementById("title").value.trim();
-      if (!slug || !title) { alert("Kısa Ad ve Başlık zorunlu."); return; }
-
-      const yt = document.getElementById("youtube").value.trim();
-      const payload = {
-        slug, title,
-        category: document.getElementById("category").value,
-        kind: document.getElementById("kind").value,
-        subtitle: document.getElementById("subtitle").value.trim(),
-        duration: document.getElementById("duration").value.trim(),
-        youtube: yt,
-        yt_id: extractYtId(yt),
-        lyrics: document.getElementById("lyrics").value,
-        existing_cover: document.getElementById("existing_cover").value,
-        existing_audio: document.getElementById("existing_audio").value,
-        cover_b64: coverB64, cover_name: coverName,
-        audio_b64: audioB64, audio_name: audioName
-      };
-
-      const res = await fetch("/api/save_track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const out = await res.json();
-      if (out.status === "ok") {
-        document.getElementById("msg").textContent = "Kaydedildi.";
-        loadTracks();
+    async function loadTracks() {
+      try {
+        const r = await fetch(`./talezon_tracks.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const data = await r.json();
+        tracks = Array.isArray(data) ? data : (data.tracks || []);
+        render();
+        setStatus(`Yüklendi (${new Date().toLocaleTimeString("tr-TR")})`);
+      } catch (e) {
+        setStatus(`JSON okunamadı: ${e.message}`);
       }
     }
 
-    async function deleteTrack(slug) {
-      if (!confirm(slug + " silinsin mi?")) return;
-      await fetch("/api/delete_track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug })
-      });
-      loadTracks();
-    }
+    document.getElementById("trackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idx = Number(document.getElementById("editIndex").value);
+      const rawYt = document.getElementById("youtube").value.trim();
+      const ytId = extractYtId(rawYt);
+      const item = {
+        title: document.getElementById("title").value.trim(),
+        category: document.getElementById("category").value,
+        channel: document.getElementById("channel").value.trim() || "Talezon TV",
+        youtube_id: ytId,
+        url: ytId ? `https://www.youtube.com/watch?v=${ytId}` : rawYt,
+        cover: document.getElementById("cover").value.trim() || (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : "")
+      };
 
-    async function publishGit() {
-      document.getElementById("msg").textContent = "Gönderiliyor...";
-      const res = await fetch("/api/publish", { method: "POST" });
-      const out = await res.json();
-      document.getElementById("msg").textContent = out.message;
-    }
+      if (idx >= 0) {
+        tracks[idx] = item;
+        if (document.getElementById("featured").checked) {
+          tracks.splice(idx, 1);
+          tracks.unshift(item);
+        }
+      } else if (document.getElementById("featured").checked) {
+        tracks.unshift(item);
+      } else {
+        tracks.push(item);
+      }
 
+      e.target.reset();
+      document.getElementById("channel").value = "Talezon TV";
+      document.getElementById("editIndex").value = -1;
+      render();
+      setStatus("Taslak güncellendi; JSON indirip depoya at.");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      document.getElementById("trackForm").reset();
+      document.getElementById("channel").value = "Talezon TV";
+      document.getElementById("editIndex").value = -1;
+    });
+
+    document.getElementById("btnReloadJson").addEventListener("click", loadTracks);
+
+    document.getElementById("btnImportJson").addEventListener("click", () => {
+      document.getElementById("fileInput").click();
+    });
+
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        tracks = Array.isArray(parsed) ? parsed : (parsed.tracks || []);
+        render();
+        setStatus(`Yerel JSON alındı: ${file.name}`);
+      } catch (err) {
+        setStatus(`Geçersiz JSON: ${err.message}`);
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(tracks, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "talezon_tracks.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setStatus("talezon_tracks.json indirildi.");
+    });
+
+    const setupTimer = () => {
+      if (timer) clearInterval(timer);
+      const sec = Number(document.getElementById("autoRefreshSec").value);
+      if (sec > 0) timer = setInterval(loadTracks, sec * 1000);
+    };
+
+    document.getElementById("autoRefreshSec").addEventListener("change", setupTimer);
     loadTracks();
+    setupTimer();
   </script>
 </body>
 </html>
