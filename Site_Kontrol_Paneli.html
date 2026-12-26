@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Özel Kontrol Paneli — Talezon · Songolog · Fısıltı</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fffdf9;
+      --ink: #161b24;
+      --muted: #5a6372;
+      --line: #dcd6c8;
+      --accent: #b83b2a;
+      --gold: #d89b28;
+      --dark: #141820;
+      --ok: #1f6f43;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    header.top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: 24px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .site-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .site-tab {
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .site-tab.active { background: var(--dark); color: #fff; }
+
+    .bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    button, input, select, textarea {
+      font: inherit;
+      border-radius: 6px;
+      border: 1px solid #c8c1b2;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 10px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--dark); color: #fff; border-color: var(--dark); }
+    button.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.gold { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+    .status { margin-left: auto; font-size: 13px; color: var(--ok); font-weight: 600; }
+
+    .mode-switch { display: flex; gap: 8px; margin-bottom: 14px; }
+    .mode-btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-weight: 700;
+    }
+    .mode-btn.active { border-color: var(--accent); color: var(--accent); background: #fff6f4; }
+
+    .grid { display: grid; grid-template-columns: 390px 1fr; gap: 16px; align-items: start; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 16px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    input[type="text"], input[type="url"], input[type="password"], select, textarea {
+      width: 100%;
+      margin-top: 4px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px; border-bottom: 1px solid #ece7dc; text-align: left; vertical-align: middle; }
+    .thumb { width: 68px; height: 40px; object-fit: cover; border-radius: 4px; background: #141820; display: block; }
+    .actions { display: flex; gap: 4px; flex-wrap: wrap; }
+    .actions button { padding: 5px 8px; font-size: 12px; }
+
+    details.gh-box {
+      margin-top: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    details.gh-box summary { cursor: pointer; font-weight: 700; }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .status { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Özel Kontrol Paneli</h1>
+        <div class="sub">Vitrin dışı ayrı giriş — Talezon, Songolog ve Fısıltı</div>
+      </div>
+      <div class="site-tabs" id="siteTabs">
+        <button class="site-tab active" data-site="talezon" type="button">Talezon</button>
+        <button class="site-tab" data-site="songolog" type="button">Songolog</button>
+        <button class="site-tab" data-site="fisilti" type="button">Fısıltı</button>
+      </div>
+    </header>
+
+    <div class="bar">
+      <button id="btnFetchSite" type="button">Sunucudaki JSON'u Çek</button>
+      <button id="btnImportFile" type="button">Yerel JSON İçe Al</button>
+      <input id="fileInput" type="file" accept=".json,application/json" style="display:none" />
+      <button id="btnExportTracks" class="primary" type="button">Aktif Site JSON İndir</button>
+      <button id="btnExportArticles" type="button">articles.json İndir</button>
+      <button id="btnExportBundle" class="gold" type="button">3 Site Paketi (JSON) İndir</button>
+      <button id="btnPushGithub" class="accent" type="button">GitHub'a Tek Tıkla Gönder</button>
+      <a href="./index.html" target="_blank" rel="noopener" style="font-weight:700;color:var(--accent);text-decoration:none;margin-left:4px">Vitrini Yeni Sekmede Aç →</a>
+      <span class="status" id="statusText">Hazır</span>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="tracks" type="button">Yayın / Video Kayıtları</button>
+      <button class="mode-btn" data-mode="articles" type="button">Makaleler &amp; Notlar</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <form id="trackForm" class="card">
+          <h3 id="trackFormTitle">Hızlı Link Ekle / Güncelle</h3>
+          <input type="hidden" id="trackEditIndex" value="-1" />
+          <label>YouTube Linki veya ID
+            <div class="row-2" style="grid-template-columns:1fr auto">
+              <input id="ytInput" required placeholder="https://youtu.be/... veya watch?v=..." />
+              <button id="btnFetchMeta" type="button">Bilgi Çek</button>
+            </div>
+          </label>
+          <label>Başlık <input id="trackTitle" required placeholder="Örn: Şarkılı Masal: ..." /></label>
+          <div class="row-2">
+            <label>Kategori
+              <select id="trackCategory"></select>
+            </label>
+            <label>Kanal / Etiket <input id="trackChannel" /></label>
+          </div>
+          <label>Kapak Görseli URL <input id="trackCover" placeholder="Boş bırakılırsa YouTube kapağı kullanılır" /></label>
+          <label>Kısa Açıklama / Not <input id="trackNote" placeholder="İsteğe bağlı özet" /></label>
+          <label style="display:flex;align-items:center;gap:6px">
+            <input type="checkbox" id="trackFeatured" /> En üste / Ana Sahneye taşı
+          </label>
+          <div class="quick-row">
+            <button class="primary" type="submit">Kaydet</button>
+            <button id="btnTrackReset" type="button">Temizle</button>
+          </div>
+        </form>
+
+        <form id="articleForm" class="card" style="display:none">
+          <h3 id="articleFormTitle">Makale / Yeni Ekleme</h3>
+          <input type="hidden" id="articleEditIndex" value="-1" />
+          <label>Başlık <input id="articleTitle" required placeholder="Örn: Halk masalları neden..." /></label>
+          <div class="row-2">
+            <label>Etiket / Tür
+              <select id="articleTag">
+                <option>İNCELEME</option>
+                <option>KULİS / YILBAŞI</option>
+                <option>KANAL NOTU</option>
+                <option>YENİ EKLEME</option>
+              </select>
+            </label>
+            <label>Bağlı Video ID (Opsiyonel) <input id="articleYt" placeholder="11 karakter ID" /></label>
+          </div>
+          <label>Kapak URL <input id="articleCover" placeholder="https://..." /></label>
+          <label>Özet <input id="articleSummary" placeholder="Kartta görünecek kısa satır" /></label>
+          <label>Makale Metni <textarea id="articleBody" placeholder="Tıklayınca açılacak tam metin..."></textarea></label>
+          <div class="quick-row">
+            <button class="primary" type="submit">Makaleyi Kaydet</button>
+            <button id="btnArticleReset" type="button">Temizle</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div id="tracksListBox">
+          <h3 style="margin-bottom:8px"><span id="tracksHeading">Talezon</span> Kayıtları (<span id="tracksCount">0</span>)</h3>
+          <table>
+            <thead><tr><th>Kapak</th><th>Başlık</th><th>Kategori</th><th>İşlem</th></tr></thead>
+            <tbody id="tracksRows"></tbody>
+          </table>
+        </div>
+
+        <div id="articlesListBox" style="display:none">
+          <h3 style="margin-bottom:8px"><span id="articlesHeading">Talezon</span> Makaleleri (<span id="articlesCount">0</span>)</h3>
+          <table>
+            <thead><tr><th>Etiket</th><th>Başlık</th><th>Özet</th><th>İşlem</th></tr></thead>
+            <tbody id="articlesRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <details class="gh-box">
+      <summary>GitHub API Ayarları (Tek Tıkla Commit İçin — Opsiyonel)</summary>
+      <div class="row-2" style="margin-top:10px">
+        <label>Depo (owner/repo) <input id="ghRepo" placeholder="talezon/talezon.github.io" /></label>
+        <label>Dal (Branch) <input id="ghBranch" value="main" /></label>
+      </div>
+      <label>GitHub Token (Contents: Read &amp; Write) <input id="ghToken" type="password" placeholder="github_pat_..." /></label>
+      <div class="quick-row">
+        <button id="btnSaveGhMeta" type="button">Repo Bilgisini Kaydet</button>
+        <span class="sub" style="align-self:center">Not: Token tarayıcı kapanınca sıfırlanır; sayfa koduna yazılmaz.</span>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const SITES = {
+      talezon: {
+        label: "Talezon",
+        channel: "Talezon TV",
+        jsonFile: "talezon_tracks.json",
+        categories: ["Şarkılı Masal", "Destan", "Mizah"]
+      },
+      songolog: {
+        label: "Songolog",
+        channel: "Songolog",
+        jsonFile: "songolog_tracks.json",
+        categories: ["Çok Dilli", "Pop / Rock", "Akustik", "Şiir"]
+      },
+      fisilti: {
+        label: "Fısıltı",
+        channel: "Fısıltı",
+        jsonFile: "fisilti_tracks.json",
+        categories: ["İlahi", "Kasidesi", "Sohbet", "Gece Notu"]
+      }
+    };
+
+    const STORAGE_KEY = "unified_portal_state_v1";
+    let sessionGhToken = "";
+
+    const defaultState = () => ({
+      activeSite: "talezon",
+      activeMode: "tracks",
+      ghRepo: "talezon/talezon.github.io",
+      ghBranch: "main",
+      tracks: { talezon: [], songolog: [], fisilti: [] },
+      articles: { talezon: [], songolog: [], fisilti: [] }
+    });
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (!raw) return defaultState();
+        return {
+          ...defaultState(),
+          ...raw,
+          tracks: { ...defaultState().tracks, ...(raw.tracks || {}) },
+          articles: { ...defaultState().articles, ...(raw.articles || {}) }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    const el = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    function setStatus(msg, isErr = false) {
+      const s = el("statusText");
+      s.textContent = msg;
+      s.style.color = isErr ? "#b83b2a" : "#1f6f43";
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function extractYtId(v) {
+      const s = String(v || "").trim();
+      if (/^[0-9A-Za-z_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:v=|\/|youtu\.be\/|embed\/|shorts\/)([0-9A-Za-z_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function coverFor(item) {
+      const direct = item.cover || item.thumb || item.thumbnail || item.image || "";
+      if (direct) return String(direct).trim();
+      const id = extractYtId(item.youtube_id || item.url || "");
+      return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "";
+    }
+
+    function syncSiteControls() {
+      const cfg = SITES[state.activeSite];
+      document.querySelectorAll(".site-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.site === state.activeSite);
+      });
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === state.activeMode);
+      });
+
+      const catSel = el("trackCategory");
+      catSel.innerHTML = cfg.categories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if (!el("trackChannel").value) el("trackChannel").value = cfg.channel;
+
+      el("tracksHeading").textContent = cfg.label;
+      el("articlesHeading").textContent = cfg.label;
+      el("btnExportTracks").textContent = `${cfg.jsonFile} İndir`;
+
+      const isTracks = state.activeMode === "tracks";
+      el("trackForm").style.display = isTracks ? "block" : "none";
+      el("articleForm").style.display = isTracks ? "none" : "block";
+      el("tracksListBox").style.display = isTracks ? "block" : "none";
+      el("articlesListBox").style.display = isTracks ? "none" : "block";
+
+      el("ghRepo").value = state.ghRepo || "";
+      el("ghBranch").value = state.ghBranch || "main";
+    }
+
+    function renderTracks() {
+      const list = state.tracks[state.activeSite] || [];
+      el("tracksCount").textContent = list.length;
+      el("tracksRows").innerHTML = list.map((t, i) => `
+        <tr>
+          <td><img class="thumb" src="${esc(coverFor(t))}" alt="" onerror="this.style.visibility='hidden'" /></td>
+          <td><strong>${esc(t.title)}</strong><div class="sub">${esc(t.youtube_id || "")}</div></td>
+          <td>${esc(t.category || "")}</td>
+          <td>
+            <div class="actions">
+              <button type="button" onclick="window.moveTrack(${i}, -1)">↑</button>
+              <button type="button" onclick="window.moveTrack(${i}, 1)">↓</button>
+              <button type="button" onclick="window.editTrack(${i})">Düzenle</button>
+              <button type="button" onclick="window.deleteTrack(${i})">Sil</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderArticles() {
+      const list = state.articles[state.activeSite] || [];
+      el("articlesCount").textContent = list.length;
+      el("articlesRows").innerHTML = list.map((a, i) => `
+        <tr>
+          <td><strong>${esc(a.tag || "YENİ EKLEME")}</strong></td>
+          <td><strong>${esc(a.title)}</strong><div class="sub">${esc(a.date || "")}</div></td>
+          <td>${esc(a.summary || "")}</td>
+          <td>
+            <div class="actions">
+              <button type="button" onclick="window.editArticle(${i})">Düzenle</button>
+              <button type="button" onclick="window.deleteArticle(${i})">Sil</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAll() {
+      syncSiteControls();
+      renderTracks();
+      renderArticles();
+    }
+
+    async function fetchYouTubeMeta() {
+      const id = extractYtId(el("ytInput").value);
+      if (!id) return setStatus("Geçerli bir YouTube linki veya ID gir.", true);
+      const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+      try {
+        const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`);
+        if (!res.ok) throw new Error(`oEmbed ${res.status}`);
+        const data = await res.json();
+        if (data.title && !el("trackTitle").value) el("trackTitle").value = data.title;
+        if (data.author_name) el("trackChannel").value = data.author_name;
+        if (!el("trackCover").value) el("trackCover").value = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        setStatus("YouTube bilgisi çekildi.");
+      } catch {
+        if (!el("trackCover").value) el("trackCover").value = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        setStatus("oEmbed engellendi; kapak ID'den dolduruldu, başlığı elle yaz.", true);
+      }
+    }
+
+    async function fetchSiteJson() {
+      const cfg = SITES[state.activeSite];
+      try {
+        const res = await fetch(`./${cfg.jsonFile}?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.tracks[state.activeSite] = Array.isArray(data) ? data : (data.tracks || []);
+        saveState();
+        renderTracks();
+        setStatus(`${cfg.jsonFile} yüklendi (${state.tracks[state.activeSite].length} kayıt).`);
+      } catch (e) {
+        setStatus(`JSON okunamadı: ${e.message}`, true);
+      }
+    }
+
+    function downloadJson(filename, payload) {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function pushFileToGithub(path, contentObj, message) {
+      const repo = (el("ghRepo").value || state.ghRepo || "").trim();
+      const branch = (el("ghBranch").value || state.ghBranch || "main").trim();
+      const token = (el("ghToken").value || sessionGhToken || "").trim();
+      if (!repo || !token) throw new Error("GitHub repo ve token girilmeli.");
+
+      const apiBase = `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path)}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      let sha = undefined;
+      const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta.sha;
+      }
+
+      const jsonStr = JSON.stringify(contentObj, null, 2);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      const body = { message, content: btoa(bin), branch };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiBase, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (!putRes.ok) throw new Error(`GitHub PUT ${putRes.status}`);
+    }
+
+    window.moveTrack = (i, d) => {
+      const list = state.tracks[state.activeSite];
+      const j = i + d;
+      if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]];
+      saveState();
+      renderTracks();
+      setStatus("Sıra güncellendi.");
+    };
+
+    window.editTrack = (i) => {
+      const t = state.tracks[state.activeSite][i];
+      el("trackEditIndex").value = i;
+      el("ytInput").value = t.url || t.youtube_id || "";
+      el("trackTitle").value = t.title || "";
+      el("trackCategory").value = t.category || SITES[state.activeSite].categories[0];
+      el("trackChannel").value = t.channel || SITES[state.activeSite].channel;
+      el("trackCover").value = t.cover || "";
+      el("trackNote").value = t.note || "";
+      el("trackFeatured").checked = false;
+    };
+
+    window.deleteTrack = (i) => {
+      state.tracks[state.activeSite].splice(i, 1);
+      saveState();
+      renderTracks();
+      setStatus("Kayıt silindi.");
+    };
+
+    window.editArticle = (i) => {
+      const a = state.articles[state.activeSite][i];
+      el("articleEditIndex").value = i;
+      el("articleTitle").value = a.title || "";
+      el("articleTag").value = a.tag || "YENİ EKLEME";
+      el("articleYt").value = a.youtube_id || "";
+      el("articleCover").value = a.cover || "";
+      el("articleSummary").value = a.summary || "";
+      el("articleBody").value = a.body || "";
+    };
+
+    window.deleteArticle = (i) => {
+      state.articles[state.activeSite].splice(i, 1);
+      saveState();
+      renderArticles();
+      setStatus("Makale silindi.");
+    };
+
+    document.querySelectorAll(".site-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeSite = btn.dataset.site;
+        el("trackEditIndex").value = -1;
+        el("articleEditIndex").value = -1;
+        el("trackChannel").value = SITES[state.activeSite].channel;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeMode = btn.dataset.mode;
+        saveState();
+        renderAll();
+      });
+    });
+
+    el("btnFetchMeta").addEventListener("click", fetchYouTubeMeta);
+    el("btnFetchSite").addEventListener("click", fetchSiteJson);
+
+    el("trackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const site = state.activeSite;
+      const rawYt = el("ytInput").value.trim();
+      const ytId = extractYtId(rawYt);
+      const item = {
+        title: el("trackTitle").value.trim(),
+        category: el("trackCategory").value,
+        channel: el("trackChannel").value.trim() || SITES[site].channel,
+        youtube_id: ytId,
+        url: ytId ? `https://www.youtube.com/watch?v=${ytId}` : rawYt,
+        cover: el("trackCover").value.trim() || (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : ""),
+        note: el("trackNote").value.trim()
+      };
+      const list = state.tracks[site];
+      const idx = Number(el("trackEditIndex").value);
+      const top = el("trackFeatured").checked;
+
+      if (idx >= 0) {
+        list[idx] = item;
+        if (top) { list.splice(idx, 1); list.unshift(item); }
+      } else if (top) {
+        list.unshift(item);
+      } else {
+        list.push(item);
+      }
+
+      e.target.reset();
+      el("trackEditIndex").value = -1;
+      el("trackChannel").value = SITES[site].channel;
+      saveState();
+      renderTracks();
+      setStatus(`${SITES[site].label} kaydı güncellendi.`);
+    });
+
+    el("btnTrackReset").addEventListener("click", () => {
+      el("trackForm").reset();
+      el("trackEditIndex").value = -1;
+      el("trackChannel").value = SITES[state.activeSite].channel;
+    });
+
+    el("articleForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const site = state.activeSite;
+      const ytId = extractYtId(el("articleYt").value);
+      const item = {
+        id: `${site}-${Date.now()}`,
+        site,
+        date: new Date().toLocaleDateString("tr-TR"),
+        tag: el("articleTag").value,
+        title: el("articleTitle").value.trim(),
+        youtube_id: ytId,
+        cover: el("articleCover").value.trim() || (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : ""),
+        summary: el("articleSummary").value.trim(),
+        body: el("articleBody").value.trim()
+      };
+      const list = state.articles[site];
+      const idx = Number(el("articleEditIndex").value);
+      if (idx >= 0) list[idx] = item; else list.unshift(item);
+
+      e.target.reset();
+      el("articleEditIndex").value = -1;
+      saveState();
+      renderArticles();
+      setStatus(`${SITES[site].label} makalesi kaydedildi.`);
+    });
+
+    el("btnArticleReset").addEventListener("click", () => {
+      el("articleForm").reset();
+      el("articleEditIndex").value = -1;
+    });
+
+    el("btnImportFile").addEventListener("click", () => el("fileInput").click());
+    el("fileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed && typeof parsed === "object" && parsed.tracks && parsed.articles) {
+          state.tracks = { ...state.tracks, ...parsed.tracks };
+          state.articles = { ...state.articles, ...parsed.articles };
+        } else {
+          state.tracks[state.activeSite] = Array.isArray(parsed) ? parsed : (parsed.tracks || []);
+        }
+        saveState();
+        renderAll();
+        setStatus(`İçe alındı: ${file.name}`);
+      } catch (err) {
+        setStatus(`JSON hatası: ${err.message}`, true);
+      }
+      e.target.value = "";
+    });
+
+    el("btnExportTracks").addEventListener("click", () => {
+      const cfg = SITES[state.activeSite];
+      downloadJson(cfg.jsonFile, state.tracks[state.activeSite]);
+      setStatus(`${cfg.jsonFile} indirildi.`);
+    });
+
+    el("btnExportArticles").addEventListener("click", () => {
+      downloadJson("articles.json", state.articles);
+      setStatus("articles.json indirildi.");
+    });
+
+    el("btnExportBundle").addEventListener("click", () => {
+      downloadJson("portal_bundle.json", {
+        updated_at: new Date().toISOString(),
+        tracks: state.tracks,
+        articles: state.articles
+      });
+      setStatus("portal_bundle.json indirildi.");
+    });
+
+    el("btnSaveGhMeta").addEventListener("click", () => {
+      state.ghRepo = el("ghRepo").value.trim();
+      state.ghBranch = el("ghBranch").value.trim() || "main";
+      sessionGhToken = el("ghToken").value.trim();
+      saveState();
+      setStatus("GitHub repo bilgisi kaydedildi.");
+    });
+
+    el("btnPushGithub").addEventListener("click", async () => {
+      const site = state.activeSite;
+      const cfg = SITES[site];
+      try {
+        setStatus("GitHub'a gönderiliyor...");
+        await pushFileToGithub(cfg.jsonFile, state.tracks[site], `Update ${cfg.jsonFile} via panel`);
+        await pushFileToGithub("articles.json", state.articles, `Update articles.json via panel`);
+        setStatus(`${cfg.jsonFile} ve articles.json GitHub'a işlendi.`);
+      } catch (err) {
+        setStatus(err.message, true);
+      }
+    });
+
+    renderAll();
+    if (!state.tracks[state.activeSite].length) fetchSiteJson();
+  </script>
+</body>
+</html>
