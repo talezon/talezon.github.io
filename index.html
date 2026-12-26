@@ -321,4 +321,265 @@
             <div style="font-size:12px;color:#cbd5e1">Tüm yayın hatları ve kontrol paneli</div>
           </div>
         </div>
-        <a
+        <a class="showcase-cta" href="./panel.html">Panel →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-head">
+      <div class="section-title">ANA MASAL SAHNESİ</div>
+      <div class="section-note">Sol veya sağdaki masallara tıkla; YouTube videosu sahnede açılır</div>
+    </div>
+
+    <div class="portal-grid">
+      <div class="side-col" id="leftCol"></div>
+
+      <section class="stage">
+        <div class="stage-hero" id="stageHero"></div>
+        <div class="stage-caption">
+          <div>
+            <div class="stage-tag" id="stageCat">Destan</div>
+            <div class="stage-title" id="stageTitle">Yükleniyor...</div>
+            <div class="stage-sub" id="stageSub">Talezon TV</div>
+          </div>
+          <a class="yt-btn" id="stageYtLink" href="https://youtube.com/@talezontv" target="_blank" rel="noopener">YouTube'da Aç →</a>
+        </div>
+      </section>
+
+      <div class="side-col" id="rightCol"></div>
+    </div>
+
+    <div id="tum-masallar" class="section-head" style="margin-top:28px">
+      <div class="section-title">YOUTUBE'DAKİ DİĞER MASALLAR (<span id="trackCount">0</span>)</div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Masal ara..." />
+        <select id="catSelect">
+          <option value="">Tüm Kategoriler</option>
+          <option value="Şarkılı Masal">Şarkılı Masal</option>
+          <option value="Destan">Destan</option>
+          <option value="Mizah">Mizah</option>
+        </select>
+        <button id="btnRefreshData" type="button">Veriyi Yenile</button>
+        <button id="btnFullReload" type="button">Sayfayı Yenile</button>
+        <select id="refreshInterval">
+          <option value="0">Oto: Kapalı</option>
+          <option value="60">Oto: 60 sn</option>
+          <option value="300" selected>Oto: 5 dk</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <div class="quick-strip" id="quickStrip"></div>
+  </main>
+
+  <script>
+    const state = {
+      tracks: [],
+      activeIndex: 0,
+      timerId: null
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function escapeAttr(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function extractYtId(track) {
+      if (!track || typeof track !== "object") return "";
+      const candidates = [
+        track.youtube_id,
+        track.yt_id,
+        track.videoId,
+        track.video_id,
+        track.yt,
+        track.url,
+        track.youtube_url,
+        track.watch_url,
+        track.link
+      ];
+      for (const val of candidates) {
+        if (!val) continue;
+        const s = String(val).trim();
+        if (/^[0-9A-Za-z_-]{11}$/.test(s)) return s;
+        const m = s.match(/(?:v=|\/|youtu\.be\/|embed\/|shorts\/)([0-9A-Za-z_-]{11})/);
+        if (m) return m[1];
+      }
+      return "";
+    }
+
+    function ytFallbackCover(track) {
+      const id = extractYtId(track);
+      return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "";
+    }
+
+    function coverUrl(track) {
+      if (!track || typeof track !== "object") return "";
+      const direct = track.cover || track.thumb || track.thumbnail || track.image || track.img || track.poster || "";
+      if (direct) return String(direct).trim();
+      return ytFallbackCover(track);
+    }
+
+    function imgTag(track, cls = "", extraAttrs = "") {
+      const src = coverUrl(track);
+      const fallback = ytFallbackCover(track);
+      const safeSrc = escapeAttr(src || fallback);
+      const safeFallback = escapeAttr(fallback);
+      const onerr = safeFallback && safeFallback !== safeSrc
+        ? `if(!this.dataset.fb){this.dataset.fb='1';this.src='${safeFallback}';}else{this.style.display='none';}`
+        : `this.style.display='none';`;
+      return `<img class="${cls}" src="${safeSrc}" alt="" loading="lazy" ${extraAttrs} onerror="${onerr}" />`;
+    }
+
+    function setStatus(msg) {
+      el("refreshStatus").textContent = msg;
+    }
+
+    function renderStage(index) {
+      if (!state.tracks.length) return;
+      state.activeIndex = Math.max(0, Math.min(index, state.tracks.length - 1));
+      const t = state.tracks[state.activeIndex];
+      const ytId = extractYtId(t);
+      const url = t.url || t.youtube_url || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : "https://youtube.com/@talezontv");
+
+      el("stageCat").textContent = t.category || "Şarkılı Masal";
+      el("stageTitle").textContent = t.title || "Başlıksız";
+      el("stageSub").textContent = t.channel || "Talezon TV";
+      el("stageYtLink").href = url;
+
+      if (ytId) {
+        el("stageHero").innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen loading="lazy" title="${escapeAttr(t.title || "Talezon Video")}"></iframe>`;
+      } else {
+        el("stageHero").innerHTML = imgTag(t);
+      }
+    }
+
+    function sideCardHtml(track, idx) {
+      return `
+        <div class="side-card" onclick="window.talezonSelect(${idx})">
+          ${imgTag(track)}
+          <div class="side-card-body">
+            <div class="side-card-title">${escapeAttr(track.title || "")}</div>
+            <div class="side-card-cat">${escapeAttr(track.category || "")}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSideCols() {
+      const list = state.tracks;
+      const left = [0, 1].filter((i) => list[i]).map((i) => sideCardHtml(list[i], i)).join("");
+      const right = [2, 3].filter((i) => list[i]).map((i) => sideCardHtml(list[i], i)).join("");
+      el("leftCol").innerHTML = left;
+      el("rightCol").innerHTML = right;
+    }
+
+    function renderCards() {
+      const q = el("searchInput").value.trim().toLowerCase();
+      const cat = el("catSelect").value;
+      const filtered = state.tracks
+        .map((t, idx) => ({ t, idx }))
+        .filter(({ t }) => {
+          const okCat = !cat || (t.category || "") === cat;
+          const okQ = !q || (t.title || "").toLowerCase().includes(q) || (t.category || "").toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+
+      el("trackCount").textContent = filtered.length;
+      el("cardsGrid").innerHTML = filtered.map(({ t, idx }) => {
+        const ytId = extractYtId(t);
+        const url = t.url || t.youtube_url || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : "https://youtube.com/@talezontv");
+        return `
+          <article class="card">
+            ${imgTag(t)}
+            <div class="card-body">
+              <div class="card-cat">${escapeAttr(t.category || "Şarkılı Masal")}</div>
+              <div class="card-title">${escapeAttr(t.title || "")}</div>
+              <div class="card-actions">
+                <button class="btn-stage" type="button" onclick="window.talezonSelect(${idx})">Sahneye Al</button>
+                <a class="link-yt" href="${escapeAttr(url)}" target="_blank" rel="noopener">YouTube →</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderQuickStrip() {
+      const presets = [
+        { label: "▶ Destanlar", cat: "Destan", idx: 4 },
+        { label: "▶ Yılbaşı Seçkisi", cat: "Şarkılı Masal", idx: 0 },
+        { label: "▶ Müzikal Masallar", cat: "Şarkılı Masal", idx: 2 },
+        { label: "▶ Kanalı Aç", url: "https://youtube.com/@talezontv" }
+      ];
+      el("quickStrip").innerHTML = presets.map((p) => {
+        const sample = state.tracks[p.idx] || state.tracks[0] || {};
+        if (p.url) {
+          return `<a class="quick-item" href="${p.url}" target="_blank" rel="noopener">${imgTag(sample)}<span>${p.label}</span></a>`;
+        }
+        return `<div class="quick-item" onclick="window.talezonFilterCat('${p.cat}')">${imgTag(sample)}<span>${p.label}</span></div>`;
+      }).join("");
+    }
+
+    window.talezonSelect = (idx) => {
+      renderStage(idx);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.talezonFilterCat = (cat) => {
+      el("catSelect").value = cat;
+      renderCards();
+      el("tum-masallar").scrollIntoView({ behavior: "smooth" });
+    };
+
+    function applyData(data) {
+      const raw = Array.isArray(data) ? data : (data.tracks || []);
+      state.tracks = raw;
+      renderSideCols();
+      renderStage(state.activeIndex);
+      renderCards();
+      renderQuickStrip();
+    }
+
+    async function refreshTracks() {
+      try {
+        const res = await fetch(`./talezon_tracks.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        applyData(data);
+        setStatus(`Güncel: ${new Date().toLocaleTimeString("tr-TR")}`);
+      } catch (err) {
+        setStatus(`JSON hatası: ${err.message}`);
+      }
+    }
+
+    function setupTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      const sec = Number(el("refreshInterval").value);
+      if (sec > 0) {
+        state.timerId = setInterval(refreshTracks, sec * 1000);
+      }
+    }
+
+    el("dateLine").textContent = new Date().toLocaleDateString("tr-TR", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    }) + " · Talezon Masal & Anlatı Portalı";
+
+    el("searchInput").addEventListener("input", renderCards);
+    el("catSelect").addEventListener("change", renderCards);
+    el("btnRefreshData").addEventListener("click", refreshTracks);
+    el("btnFullReload").addEventListener("click", () => location.reload());
+    el("refreshInterval").addEventListener("change", setupTimer);
+
+    refreshTracks();
+    setupTimer();
+  </script>
+</body>
+</html>
