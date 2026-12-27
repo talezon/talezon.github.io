@@ -357,6 +357,12 @@
     @media (max-width: 560px) {
       .news-3, .yt-grid, .yt-4 { grid-template-columns: 1fr; }
     }
+  
+    /* epik zemin */
+    body { background: transparent; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(244,241,234,.25), rgba(244,241,234,.25)), url("arkaplan.jpg") center / cover no-repeat; }
+    .sec-head { background: rgba(244,241,234,.9); padding: 8px 12px; border-radius: 8px 8px 0 0; }
+    .logo-box a { color: inherit; text-decoration: none; display: block; }
   </style>
 </head>
 <body>
@@ -372,8 +378,8 @@
   <header class="masthead">
     <div class="container masthead-grid">
       <div class="logo-box">
-        <div class="logo-title">TALEZON</div>
-        <div class="logo-sub">Masal · Destan · Mizah</div>
+        <a href="./" title="Ana sayfa"><div class="logo-title">TALEZON</div>
+        <div class="logo-sub">Masal · Destan · Mizah</div></a>
       </div>
 
       <a class="ad-banner" id="topBanner" href="https://www.youtube.com/watch?v=PJLR9Btl_sQ" target="_blank" rel="noopener">
