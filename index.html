@@ -731,11 +731,11 @@
     }
 
     function embedSrc(item, autoplay) {
-      var ap = autoplay ? 1 : 0;
-      if (item.yt_id) return "https://www.youtube-nocookie.com/embed/" + item.yt_id + "?autoplay=" + ap + "&rel=0";
-      if (item.playlist_id) return "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(item.playlist_id) + "&autoplay=" + ap + "&rel=0";
-      return "";
-    }
+  var ap = autoplay ? 1 : 0;
+  if (item.yt_id) return "https://www.youtube.com/embed/" + item.yt_id + "?autoplay=" + ap + "&rel=0&playsinline=1";
+  if (item.playlist_id) return "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(item.playlist_id) + "&autoplay=" + ap + "&rel=0";
+  return "";
+}
 
     function openStage(item, autoplay, el) {
       if (autoplay === undefined) autoplay = true;
