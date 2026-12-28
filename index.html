@@ -212,6 +212,7 @@
       flex: 1 1 auto;
       min-height: 300px;
       width: 100%;
+      aspect-ratio: 16 / 9;
     }
     .stage-hero img,
     .stage-hero iframe {
@@ -447,7 +448,7 @@
     }
 
     body { background: transparent; }
-    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(244,241,234,.25), rgba(244,241,234,.25)), url("images/arkaplan.jpg") center / cover no-repeat; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: rgba(244,241,234,.5); }
   </style>
 </head>
 <body>
@@ -669,6 +670,13 @@
       return m ? m[1] : null;
     }
 
+    function embedSrc(item, autoplay) {
+      var ap = autoplay ? 1 : 0;
+      if (item.yt_id) return "https://www.youtube.com/embed/" + item.yt_id + "?autoplay=" + ap + "&rel=0&playsinline=1";
+      if (item.playlist_id) return "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(item.playlist_id) + "&autoplay=" + ap + "&rel=0";
+      return "";
+    }
+
     function thumb(item) {
       if (item.yt_id) return "https://i.ytimg.com/vi/" + item.yt_id + "/hqdefault.jpg";
       if (item.cover) return item.cover;
@@ -730,24 +738,24 @@
       document.getElementById("tbBio").href = "./bio.html?lang=" + currentLang;
     }
 
-function openStage(item, autoplay, el) {
-  if (autoplay === undefined) autoplay = true;
-  activeStageItem = item;
-  var sideTales = document.querySelectorAll(".side-tale");
-  for (var i = 0; i < sideTales.length; i++) sideTales[i].classList.remove("active");
-  if (el) el.classList.add("active");
-  var hero = document.getElementById("stageHero");
-  var src = embedSrc(item, autoplay);
-  if (src) {
-    hero.innerHTML = '<iframe src="' + src + '" title="' + item.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-  } else {
-    hero.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" />';
-  }
-  document.getElementById("stageBadge").textContent = item.category || "Masal";
-  document.getElementById("stageTitle").textContent = item.title;
-  document.getElementById("stageDesc").textContent = item.subtitle || "Talezon TV";
-  document.getElementById("stageYtLink").href = item.youtube || "#";
-}
+    function openStage(item, autoplay, el) {
+      if (autoplay === undefined) autoplay = true;
+      activeStageItem = item;
+      var sideTales = document.querySelectorAll(".side-tale");
+      for (var i = 0; i < sideTales.length; i++) sideTales[i].classList.remove("active");
+      if (el) el.classList.add("active");
+      var hero = document.getElementById("stageHero");
+      var src = embedSrc(item, autoplay);
+      if (src) {
+        hero.innerHTML = '<iframe src="' + src + '" title="' + item.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      } else {
+        hero.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" />';
+      }
+      document.getElementById("stageBadge").textContent = item.category || "Masal";
+      document.getElementById("stageTitle").textContent = item.title;
+      document.getElementById("stageDesc").textContent = item.subtitle || "Talezon TV";
+      document.getElementById("stageYtLink").href = item.youtube || "#";
+    }
 
     function renderSides() {
       var left = document.getElementById("leftTales");
