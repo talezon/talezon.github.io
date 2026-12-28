@@ -171,28 +171,31 @@
       gap: 16px;
       align-items: stretch;
       justify-content: center;
-      margin-top: 22px;
     }
-          .side-col {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-        height: auto;
-        flex-direction: initial;
-        flex-wrap: initial;
-      }
-      .side-tale {
-        flex: 0 0 auto;
-        min-width: 0;
-        width: 100%;
-      }
-      .side-tale img {
-        height: 110px;
-        flex: 0 0 auto;
-      }
-      .side-tale-body {
-        padding: 7px 9px;
-      }
+    .side-col { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+    .side-tale {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .side-tale:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .side-tale.active { border: 2px solid var(--accent); }
+    .side-tale img {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      background: #141820;
+    }
+    .side-tale-body { padding: 7px 9px; flex: 0 0 auto; }
     .side-tale-body strong { display: block; font-size: 12.5px; line-height:1.25; }
     .side-tale-body small { font-family: system-ui, sans-serif; font-size: 10.5px; color: var(--muted); }
 
@@ -437,25 +440,19 @@
     @media (max-width: 960px) {
       .masthead-grid { grid-template-columns: 1fr; }
       .logo-box { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-      .portal-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
+
+      .portal-grid { grid-template-columns: 1fr; gap: 12px; }
       .portal-grid .stage { order: -1; }
+
       .side-col {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-        height: auto;
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        height: auto !important;
       }
-      .side-tale {
-        flex: 0 0 auto;
-        min-width: 0;
-      }
-      .side-tale img {
-        height: 110px;
-        flex: 0 0 auto;
-      }
+      .side-tale { flex: 0 0 auto !important; min-width: 0 !important; width: 100% !important; }
+      .side-tale img { height: 110px !important; flex: 0 0 auto !important; }
+
       .news-3 { grid-template-columns: 1fr; }
       .song-grid { grid-template-columns: repeat(2, 1fr); }
     }
