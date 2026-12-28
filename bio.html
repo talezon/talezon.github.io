@@ -147,23 +147,23 @@
       border-radius:999px; text-decoration:none;
     }
     .links a:hover { background:rgba(158,42,43,.08); }
-    .back-link {
-      background:#ffd98e; color:#17191c; font-family:system-ui,sans-serif;
-      font-size:12px; font-weight:800; padding:8px 12px; border-radius:4px;
-      text-decoration:none;
-    }
-
     .bottom-banner { margin-top:24px; }
 
     @media (max-width: 960px) {
-      .layout { grid-template-columns:1fr; }
       .masthead-inner { grid-template-columns:1fr; }
       .logo-box { border-right:0; border-bottom:1px solid var(--line); padding-bottom:10px; }
-      .side-col { flex-direction:row; flex-wrap:wrap; }
-      .side-tale { flex:1 1 180px; }
+      .layout { grid-template-columns:1fr; gap:12px; }
+      .side-col {
+        display:grid !important;
+        grid-template-columns:repeat(2, 1fr) !important;
+        gap:12px !important;
+        height:auto !important;
+      }
+      .side-tale { flex:0 0 auto !important; min-width:0 !important; width:100% !important; }
+      .side-tale img { height:110px !important; flex:0 0 auto !important; }
     }
     @media (max-width: 560px) {
-      .side-col { flex-direction:column; }
+      .side-col { grid-template-columns:1fr !important; }
     }
   </style>
 </head>
