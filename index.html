@@ -436,10 +436,19 @@
     }
 
     @media (max-width: 960px) {
-  .masthead-grid, .portal-grid { grid-template-columns: 1fr; }
+  .masthead-grid { grid-template-columns: 1fr; }
   .logo-box { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .portal-grid {
+    grid-template-columns: 90px 1fr 90px;
+    gap: 8px;
+  }
+  .side-tale img { height: 70px; }
+  .side-tale-body { padding: 4px 6px; }
+  .side-tale-body strong { font-size: 10.5px; }
+  .side-tale-body small { font-size: 9px; }
   .news-3 { grid-template-columns: 1fr; }
   .song-grid { grid-template-columns: repeat(2, 1fr); }
+}
   .side-tale { flex: 0 0 auto; }
   .side-tale img { height: 150px; flex: 0 0 auto; }
 }
