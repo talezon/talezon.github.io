@@ -14,20 +14,28 @@
   --muted:#9aa3b2;
   --accent:#f5b942;
   --accent2:#6cc4ff;
-  --red:#ff6b6b;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+
 body{
   background:var(--bg);
   color:var(--text);
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   line-height:1.5;
-  overflow-x:hidden;
+  padding-bottom:110px;
 }
+
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 
-/* HEADER */
+/* TOPBAR */
 .topbar{
   background:#0b0d11;
   border-bottom:1px solid var(--line);
@@ -38,28 +46,31 @@ img{max-width:100%;display:block}
   gap:12px;
   flex-wrap:wrap;
 }
+
 .top-left{
   display:flex;
   align-items:center;
   gap:14px;
   flex-wrap:wrap;
 }
-.yt-link{
-  color:var(--accent2);
-  font-size:14px;
-}
+
+.yt-link{color:var(--accent2);font-size:14px}
+
 .lang{
   display:flex;
   gap:6px;
   font-size:13px;
   color:var(--muted);
 }
+
 .lang span.active{color:var(--text)}
 
+/* MASTHEAD */
 .masthead{
   background:linear-gradient(135deg,#1a1f2b,#11141b);
   border-bottom:1px solid var(--line);
 }
+
 .masthead-grid{
   max-width:1200px;
   margin:0 auto;
@@ -69,29 +80,28 @@ img{max-width:100%;display:block}
   gap:22px;
   align-items:center;
 }
+
 .logo-box{
   border-right:1px solid var(--line);
   padding-right:22px;
 }
+
 .logo-title{
   font-size:34px;
   font-weight:900;
   letter-spacing:2px;
   color:var(--accent);
 }
+
 .logo-sub{
   color:var(--muted);
   font-size:13px;
   margin-top:4px;
 }
-.hero h1{
-  font-size:22px;
-  margin-bottom:8px;
-}
-.hero p{
-  color:var(--muted);
-  font-size:14px;
-}
+
+.hero h1{font-size:22px;margin-bottom:8px}
+.hero p{color:var(--muted);font-size:14px}
+
 .hero .cta{
   display:inline-block;
   margin-top:12px;
@@ -109,13 +119,14 @@ img{max-width:100%;display:block}
   margin:0 auto;
   padding:20px 16px;
 }
+
 .portal-grid{
   display:grid;
   grid-template-columns:1fr 320px;
   gap:22px;
 }
 
-/* SECTION */
+/* SECTION HEAD */
 .sec-head{
   display:flex;
   align-items:center;
@@ -124,15 +135,18 @@ img{max-width:100%;display:block}
   margin-bottom:14px;
   flex-wrap:wrap;
 }
+
 .sec-head h2{
   font-size:18px;
   font-weight:800;
 }
+
 .controls{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
 }
+
 .controls input,
 .controls select{
   background:var(--panel2);
@@ -141,7 +155,10 @@ img{max-width:100%;display:block}
   padding:8px 10px;
   border-radius:8px;
   font-size:14px;
+  min-width:0;
 }
+
+.controls input{width:170px}
 
 /* NEWS */
 .news-grid{
@@ -150,12 +167,15 @@ img{max-width:100%;display:block}
   gap:14px;
   margin-bottom:26px;
 }
+
 .news-card{
   background:var(--panel);
   border:1px solid var(--line);
   border-radius:12px;
   padding:14px;
+  min-width:0;
 }
+
 .news-tag{
   display:inline-block;
   font-size:11px;
@@ -163,14 +183,9 @@ img{max-width:100%;display:block}
   margin-bottom:8px;
   letter-spacing:.5px;
 }
-.news-card h3{
-  font-size:15px;
-  margin-bottom:6px;
-}
-.news-card p{
-  color:var(--muted);
-  font-size:13px;
-}
+
+.news-card h3{font-size:15px;margin-bottom:6px}
+.news-card p{color:var(--muted);font-size:13px}
 
 /* SONGS */
 .song-grid{
@@ -178,6 +193,7 @@ img{max-width:100%;display:block}
   grid-template-columns:repeat(3,1fr);
   gap:14px;
 }
+
 .song-card{
   background:var(--panel);
   border:1px solid var(--line);
@@ -186,7 +202,9 @@ img{max-width:100%;display:block}
   display:flex;
   flex-direction:column;
   gap:8px;
+  min-width:0;
 }
+
 .badge{
   align-self:flex-start;
   font-size:11px;
@@ -195,17 +213,22 @@ img{max-width:100%;display:block}
   background:#2c3545;
   color:var(--accent2);
 }
+
 .badge.mizah{background:#3a2c2c;color:#ff9a9a}
+.badge.destan{background:#2c3a2c;color:#9aff9a}
+
 .song-card h3{
   font-size:15px;
   line-height:1.35;
 }
+
 .song-actions{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
   margin-top:auto;
 }
+
 .song-actions a{
   font-size:13px;
   color:var(--accent2);
@@ -219,17 +242,18 @@ img{max-width:100%;display:block}
   padding:16px;
   margin-bottom:16px;
 }
-.side-box h3{
-  font-size:15px;
-  margin-bottom:10px;
-}
+
+.side-box h3{font-size:15px;margin-bottom:10px}
+
 .side-tale{
   display:flex;
   gap:10px;
   padding:8px 0;
   border-bottom:1px solid var(--line);
 }
+
 .side-tale:last-child{border-bottom:0}
+
 .side-tale .thumb{
   width:70px;
   height:55px;
@@ -237,6 +261,7 @@ img{max-width:100%;display:block}
   background:#2a2f3a;
   flex-shrink:0;
 }
+
 .side-tale p{
   font-size:13px;
   color:var(--muted);
@@ -244,8 +269,11 @@ img{max-width:100%;display:block}
 
 /* PLAYER */
 .player-bar{
-  position:sticky;
+  position:fixed;
   bottom:0;
+  left:0;
+  right:0;
+  z-index:999;
   background:#10131a;
   border-top:1px solid var(--line);
   padding:10px 16px;
@@ -254,10 +282,12 @@ img{max-width:100%;display:block}
   gap:14px;
   flex-wrap:wrap;
 }
+
 .player-info{
   font-size:14px;
   font-weight:700;
 }
+
 .player-progress{
   flex:1;
   min-width:180px;
@@ -266,16 +296,16 @@ img{max-width:100%;display:block}
   border-radius:999px;
   overflow:hidden;
 }
+
 .player-progress span{
   display:block;
   width:35%;
   height:100%;
   background:var(--accent);
 }
-.player-btns{
-  display:flex;
-  gap:8px;
-}
+
+.player-btns{display:flex;gap:8px}
+
 .player-btns button{
   background:var(--panel2);
   border:1px solid var(--line);
@@ -293,61 +323,81 @@ footer{
   margin-top:30px;
 }
 
-/* MOBILE */
+/* TABLET */
 @media (max-width: 960px) {
   .masthead-grid,
   .portal-grid {
     grid-template-columns: 1fr;
   }
+
   .logo-box {
     border-right: 0;
     border-bottom: 1px solid var(--line);
     padding-bottom: 10px;
   }
+
   .news-grid,
   .song-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* MOBILE */
 @media (max-width: 620px) {
+  body{
+    padding-bottom:140px;
+  }
+
   .news-grid,
   .song-grid {
     grid-template-columns: 1fr;
   }
+
   .player-bar {
-    flex-wrap: wrap;
     padding: 8px 10px;
   }
+
   .player-progress {
     order: 4;
     width: 100%;
     margin-top: 6px;
   }
+
   .logo-title {
     font-size: 26px;
   }
+
   .sec-head {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
+
   .controls {
     width: 100%;
   }
+
   .controls input,
   .controls select {
     flex: 1;
+    width: 100%;
   }
 }
 
+/* SMALL MOBILE */
 @media (max-width: 420px) {
   .logo-title {
     font-size: 22px;
     letter-spacing: 1px;
   }
+
   .hero h1 {
     font-size: 18px;
+  }
+
+  .topbar{
+    justify-content:center;
+    text-align:center;
   }
 }
 </style>
@@ -420,6 +470,7 @@ footer{
       </div>
 
       <div class="song-grid">
+
         <article class="song-card">
           <span class="badge mizah">MİZAH</span>
           <h3>Şarkılı Masal: Keloğlan-Çıngıraklı Kuyu</h3>
@@ -481,7 +532,7 @@ footer{
         </article>
 
         <article class="song-card">
-          <span class="badge">DESTAN</span>
+          <span class="badge destan">DESTAN</span>
           <h3>Şarkılı Masal: Oğuz Kağan Destanı</h3>
           <div class="song-actions">
             <a href="#">Sahneye Al</a>
@@ -521,7 +572,7 @@ footer{
         </article>
 
         <article class="song-card">
-          <span class="badge">DESTAN</span>
+          <span class="badge destan">DESTAN</span>
           <h3>Şarkılı Masal: Zeki Ceylan Sang Kancil ve Timsahlar</h3>
           <div class="song-actions">
             <a href="#">Sahneye Al</a>
@@ -541,7 +592,7 @@ footer{
         </article>
 
         <article class="song-card">
-          <span class="badge">DESTAN</span>
+          <span class="badge destan">DESTAN</span>
           <h3>Şarkılı Masal: Gemici Sinbad</h3>
           <div class="song-actions">
             <a href="#">Sahneye Al</a>
@@ -559,6 +610,7 @@ footer{
             <a href="#">YouTube →</a>
           </div>
         </article>
+
       </div>
 
     </main>
