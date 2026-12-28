@@ -437,7 +437,7 @@
       font-weight: 700;
     }
 
-       @media (max-width: 960px) {
+    @media (max-width: 960px) {
       .masthead-grid { grid-template-columns: 1fr; }
       .logo-box { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
       .portal-grid {
@@ -505,11 +505,6 @@
   </header>
 
   <main class="container">
-    <div class="sec-head">
-      <h2 id="secStageTitle">Ana Masal Sahnesi</h2>
-      <span style="font-size:12px;color:var(--muted)" id="secStageHint">Soldaki veya sağdaki masallara tıkla; YouTube videosu sahnede açılır</span>
-    </div>
-
     <section class="portal-grid">
       <div class="side-col" id="leftTales"></div>
 
@@ -735,8 +730,6 @@
       document.getElementById("bannerTitle").textContent = u.bannerTitle;
       document.getElementById("bannerSub").textContent = u.bannerSub;
       document.getElementById("bannerCta").textContent = u.bannerCta;
-      document.getElementById("secStageTitle").textContent = u.secStage;
-      document.getElementById("secStageHint").textContent = u.secStageHint;
       document.getElementById("secNewsTitle").textContent = u.secNews;
       document.getElementById("secNewsHint").textContent = u.secNewsHint;
       document.getElementById("secAllTitle").textContent = u.secAll;
