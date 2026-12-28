@@ -188,7 +188,7 @@
     .side-tale.active { border: 2px solid var(--accent); }
     .side-tale img {
       width: 100%;
-      height: 120px;
+      height: 150px;
       object-fit: cover;
       object-position: center 20%;
       display: block;
@@ -761,14 +761,14 @@
       var right = document.getElementById("rightTales");
       left.innerHTML = "";
       right.innerHTML = "";
-      tales.slice(0, 6).forEach(function(item) {
+      tales.slice(0, 2).forEach(function(item) {
         var d = document.createElement("div");
         d.className = "side-tale";
         d.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.category + '</small></div>';
         d.onclick = function() { openStage(item, true, d); };
         left.appendChild(d);
       });
-      tales.slice(6, 12).forEach(function(item) {
+      tales.slice(2, 4).forEach(function(item) {
         var d = document.createElement("div");
         d.className = "side-tale";
         d.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.category + '</small></div>';
