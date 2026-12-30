@@ -1,4 +1,3 @@
-```
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -25,6 +24,7 @@ body {
   line-height: 1.5;
 }
 a { color: inherit; text-decoration: none; }
+
 .topbar {
   background: var(--dark);
   color: #d6dde6;
@@ -39,6 +39,7 @@ a { color: inherit; text-decoration: none; }
 }
 .topbar-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 .topbar-links a:hover { color: #f2c96b; }
+
 .lang-switch { display: flex; gap: 3px; flex-wrap: wrap; }
 .lang-switch button {
   background: #222a36;
@@ -57,7 +58,9 @@ a { color: inherit; text-decoration: none; }
   color: #17191c;
   border-color: #ffd98e;
 }
+
 .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
 .masthead {
   background: var(--paper);
   border-bottom: 3px solid var(--ink);
@@ -98,6 +101,7 @@ a { color: inherit; text-decoration: none; }
   margin-top: 4px;
   text-transform: uppercase;
 }
+
 .ad-banner {
   display: flex;
   justify-content: space-between;
@@ -134,6 +138,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 4px;
   white-space: nowrap;
 }
+
 .sec-head {
   display: flex;
   justify-content: space-between;
@@ -159,6 +164,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--accent);
   font-weight: 900;
 }
+
 .portal-grid {
   display: grid;
   grid-template-columns: 220px minmax(0, 640px) 220px;
@@ -191,6 +197,7 @@ a { color: inherit; text-decoration: none; }
 .side-tale-body { padding: 7px 9px; flex: 0 0 auto; }
 .side-tale-body strong { display: block; font-size: 12.5px; line-height:1.25; }
 .side-tale-body small { font-family: system-ui, sans-serif; font-size: 10.5px; color: var(--muted); }
+
 .stage {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -262,6 +269,7 @@ a { color: inherit; text-decoration: none; }
   margin-right: 8px;
 }
 .stage-lyric-btn:hover { background: #3a4556; }
+
 .news-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -289,6 +297,7 @@ a { color: inherit; text-decoration: none; }
 }
 .news-card h3 { margin: 4px 0 6px; font-size: 15px; line-height: 1.3; }
 .news-card p { margin: 0; font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); }
+
 .controls { display: flex; gap: 8px; flex-wrap: wrap; }
 .controls input, .controls select {
   padding: 6px 10px;
@@ -298,6 +307,7 @@ a { color: inherit; text-decoration: none; }
   font-family: system-ui, sans-serif;
   font-size: 12px;
 }
+
 .song-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -355,6 +365,7 @@ a { color: inherit; text-decoration: none; }
 }
 .lyric-mini:hover { border-color: var(--accent); color: var(--accent); }
 .song-link { color: var(--accent); }
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -425,35 +436,29 @@ a { color: inherit; text-decoration: none; }
   font-weight: 700;
 }
 
-/* ===== MOBİL KURALLARI (SADECE KÜÇÜK EKRANLARDA ÇALIŞIR, MASAÜSTÜ DEĞİŞMEZ) ===== */
+/* ===== MOBİL: 3 sütun → 1 sütun, sahne üstte, kartlar 2'şer ===== */
 @media (max-width: 960px) {
-  .masthead-grid, .portal-grid { grid-template-columns: 1fr; }
+  .masthead-grid { grid-template-columns: 1fr; }
   .logo-box { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-  .news-3 { grid-template-columns: repeat(2, 1fr); }
-  .song-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+  .portal-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
-  .song-card { padding: 8px; }
-  .song-card img { height: 110px; }
-  .song-card strong { font-size: 12px; }
-  .side-col { display: grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
-}
-@media (max-width: 620px) {
-  html { font-size: 14px; }
+  .portal-grid .stage { order: -1; }
+  .side-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    height: auto;
+  }
+  .side-tale { flex: 0 0 auto; min-width: 0; }
+  .side-tale img { height: 110px; flex: 0 0 auto; }
   .news-3 { grid-template-columns: 1fr; }
-  .song-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-  }
-  .song-card { padding: 5px; }
-  .song-card img { height: 80px; }
-  .song-card strong { font-size: 9px; }
-  .song-actions { display: none; }
-  .side-col { grid-template-columns: 1fr; }
-  .logo-title { font-size: 24px; }
-  .ad-banner { flex-direction: column; align-items: flex-start; }
-  .stage-caption { flex-direction: column; align-items: flex-start; }
+  .song-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .song-grid { grid-template-columns: 1fr; }
 }
 
 body { background: transparent; }
@@ -475,6 +480,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
       </span>
     </div>
   </div>
+
   <header class="masthead">
     <div class="container masthead-grid">
       <div class="logo-box">
@@ -492,13 +498,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
       </a>
     </div>
   </header>
+
   <main class="container">
-    <div class="sec-head">
-      <h2 id="secStageTitle">Ana Masal Sahnesi</h2>
-      <span style="font-size:12px;color:var(--muted)" id="secStageHint">Soldaki veya sağdaki masallara tıkla; YouTube videosu sahnede açılır</span>
-    </div>
     <section class="portal-grid">
       <div class="side-col" id="leftTales"></div>
+
       <div class="stage">
         <div class="stage-hero" id="stageHero"></div>
         <div class="stage-caption">
@@ -508,43 +512,21 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
             <p id="stageDesc">Talezon TV</p>
           </div>
           <div>
-            <button class="stage-lyric-btn">Sözleri Gör</button>
-            <a class="stage-yt-btn" href="https://www.youtube.com/@talezontv" target="_blank">YouTube'da İzle</a>
+            <button class="stage-lyric-btn" id="stageLyricBtn" type="button">Sözler</button>
+            <a class="stage-yt-btn" id="stageYtLink" href="https://www.youtube.com/watch?v=SLR_rduWruI" target="_blank" rel="noopener">YouTube'da Aç →</a>
           </div>
         </div>
       </div>
+
       <div class="side-col" id="rightTales"></div>
     </section>
-    <div class="sec-head">
-      <h2>MASAL DÜNYASINDAN HABERLER & MAKALELER</h2>
+
+    <div class="sec-head" id="haberler">
+      <h2 id="secNewsTitle">Masal Dünyasından Haberler &amp; Makaleler</h2>
+      <span style="font-size:12px;color:var(--muted)" id="secNewsHint">Tıklayınca yazı açılır</span>
     </div>
-    <div class="news-3">
-      <article class="news-card">
-        <img src="haber1.jpg" alt="">
-        <div class="news-card-body">
-          <span class="news-cat">KULİS / YILBAŞI</span>
-          <h3>Tın Tın Kabacık'tan yılbaşı sürprizi: Babasından cadıya paket!</h3>
-          <p>Masal diyarında yılbaşı gecesi kimin kapısı çalındı?</p>
-        </div>
-      </article>
-      <article class="news-card">
-        <img src="haber2.jpg" alt="">
-        <div class="news-card-body">
-          <span class="news-cat">İNCELEME</span>
-          <h3>Halk masalları neden yetişkinlerde daha sert yankılanır?</h3>
-          <p>Klasik anlatıların ardındaki ironi üzerine kısa bir okuma.</p>
-        </div>
-      </article>
-      <article class="news-card">
-        <img src="haber3.jpg" alt="">
-        <div class="news-card-body">
-          <span class="news-cat">KANAL NOTU</span>
-          <h3>Şarkılı Masal formatında ritim ve ```
-sessizlik dengesi</h3>
-          <p>Kısa anlatılarda nakaratın nerede girmesi gerektiği üzerine üretim notları.</p>
-        </div>
-      </article>
-    </div>
+    <section class="news-3" id="newsGrid"></section>
+
     <div class="sec-head" id="arsiv">
       <h2><span id="secAllTitle">YouTube'daki Diğer Masallar</span> (<span id="songCount">18</span>)</h2>
       <div class="controls">
@@ -558,6 +540,7 @@ sessizlik dengesi</h3>
       </div>
     </div>
     <section class="song-grid" id="songGrid"></section>
+
     <section style="margin:24px 0 36px">
       <a class="ad-banner" href="https://songolog.prod.page" target="_blank" rel="noopener">
         <div class="ad-text">
@@ -568,6 +551,7 @@ sessizlik dengesi</h3>
       </a>
     </section>
   </main>
+
   <div class="modal-backdrop" id="ytModal" onclick="if(event.target===this)closeYt()">
     <div class="modal-box">
       <div class="modal-head">
@@ -580,6 +564,7 @@ sessizlik dengesi</h3>
       </div>
     </div>
   </div>
+
   <div class="modal-backdrop" id="lyricsModal" onclick="if(event.target===this)closeLyrics()">
     <div class="modal-box">
       <div class="modal-head">
@@ -591,6 +576,7 @@ sessizlik dengesi</h3>
       </div>
     </div>
   </div>
+
   <div class="modal-backdrop" id="newsModal" onclick="if(event.target===this)closeNews()">
     <div class="modal-box">
       <div class="modal-head">
@@ -602,6 +588,7 @@ sessizlik dengesi</h3>
       </div>
     </div>
   </div>
+
   <script>
     var UI = {
       tr: {
@@ -647,6 +634,7 @@ sessizlik dengesi</h3>
         defaultDesc: "Talezon TV"
       }
     };
+
     var TRACKS = [
       { title: "Tın Tın Kabacık - Yeni @talezontv", category: "Şarkılı Masal", subtitle: "Talezon TV", youtube: "https://www.youtube.com/watch?v=WaZz7jhGz0U" },
       { title: "Şarkılı Masal: Kırmızı Başlıklı Kız", category: "Şarkılı Masal", subtitle: "Talezon TV", youtube: "https://www.youtube.com/watch?v=h9JyeDEsKsY" },
@@ -667,15 +655,18 @@ sessizlik dengesi</h3>
       { title: "Şarkılı Masal: Nasreddin Hocanın Gülücüğü", category: "Mizah", subtitle: "Talezon TV", youtube: "https://www.youtube.com/watch?v=P8fhUBWf_zw" },
       { title: "Şarkılı Masal: Tın Tın Kabacık", category: "Şarkılı Masal", subtitle: "Talezon TV", youtube: "https://www.youtube.com/watch?v=PJLR9Btl_sQ" }
     ];
+
     var NEWS = [
       { cat: "Kulis / Yılbaşı", title: "Tın Tın Kabacık'tan yılbaşı sürprizi: Babasından cadıya paket!", summary: "Masal diyarında yılbaşı gecesi kimin kapısı çalındı? Dedikodular kasabayı sardı.", img: "https://i.ytimg.com/vi/PJLR9Btl_sQ/hqdefault.jpg", body: "Yılbaşı hazırlıkları sürerken Tın Tın Kabacık cephesinden beklenmedik bir hamle geldi. Masal anlatıcılarının aktardığına göre babasından cadıya gönderilen sürpriz paket, kasabadaki tüm kazanları kaynattı.\n\nYeni bölüm ve anlatılar @talezontv hattında." },
       { cat: "İnceleme", title: "Halk masalları neden yetişkinlerde daha sert yankılanır?", summary: "Klasik anlatıların ardındaki ironi, uyarı ve insan doğası üzerine kısa bir okuma.", img: "https://i.ytimg.com/vi/SLR_rduWruI/hqdefault.jpg", body: "İlk bakışta masal gibi görünen metinlerin çoğu, kuşaklar boyunca süzülmüş keskin gözlemler taşır. Talezon arşivinde seçkiler artık tek bir yaş grubuna sıkışmadan okunuyor." },
       { cat: "Kanal Notu", title: "Şarkılı Masal formatında ritim ve sessizlik dengesi", summary: "Kısa anlatılarda nakaratın nerede girmesi gerektiği üzerine üretim notları.", img: "https://i.ytimg.com/vi/qBqh8jhT9bs/hqdefault.jpg", body: "Anlatının nefesi kesilmeden eklenen kısa ezgiler, dinleyicinin sahnede kalma süresini artırıyor. talezon_tracks.json güncellendikçe arşiv listesi genişler." }
     ];
+
     var tales = [];
     var currentLang = "tr";
     var defaultLang = "tr";
     var activeStageItem = null;
+
     function ytIdFromUrl(url) {
       if (!url) return null;
       var m = String(url).match(/(?:youtu\.be\/|v=|\/embed\/|shorts\/)([\w-]{11})/);
@@ -686,17 +677,20 @@ sessizlik dengesi</h3>
       var m = String(url).match(/[?&]list=([\w-]+)/);
       return m ? m[1] : null;
     }
+
     function embedSrc(item, autoplay) {
       var ap = autoplay ? 1 : 0;
       if (item.yt_id) return "https://www.youtube.com/embed/" + item.yt_id + "?autoplay=" + ap + "&rel=0&playsinline=1";
       if (item.playlist_id) return "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(item.playlist_id) + "&autoplay=" + ap + "&rel=0";
       return "";
     }
+
     function thumb(item) {
       if (item.yt_id) return "https://i.ytimg.com/vi/" + item.yt_id + "/hqdefault.jpg";
       if (item.cover) return item.cover;
       return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect fill='%23141820' width='320' height='180'/%3E%3Ctext x='160' y='98' fill='%239e2a2b' font-family='Georgia' font-size='22' text-anchor='middle'%3ETALEZON%3C/text%3E%3C/svg%3E";
     }
+
     function shuffle(arr) {
       var a = arr.slice();
       for (var i = a.length - 1; i > 0; i--) {
@@ -705,6 +699,7 @@ sessizlik dengesi</h3>
       }
       return a;
     }
+
     function rebuildTales() {
       tales = TRACKS.map(function(tr) {
         return {
@@ -718,6 +713,7 @@ sessizlik dengesi</h3>
       });
       tales = shuffle(tales);
     }
+
     function applyUI() {
       var u = UI[currentLang];
       document.documentElement.lang = currentLang;
@@ -729,8 +725,6 @@ sessizlik dengesi</h3>
       document.getElementById("bannerTitle").textContent = u.bannerTitle;
       document.getElementById("bannerSub").textContent = u.bannerSub;
       document.getElementById("bannerCta").textContent = u.bannerCta;
-      document.getElementById("secStageTitle").textContent = u.secStage;
-      document.getElementById("secStageHint").textContent = u.secStageHint;
       document.getElementById("secNewsTitle").textContent = u.secNews;
       document.getElementById("secNewsHint").textContent = u.secNewsHint;
       document.getElementById("secAllTitle").textContent = u.secAll;
@@ -742,12 +736,14 @@ sessizlik dengesi</h3>
       document.getElementById("ytCloseBtn").textContent = u.close;
       document.getElementById("lyricsCloseBtn").textContent = u.close;
       document.getElementById("newsCloseBtn").textContent = u.close;
+
       var btns = document.querySelectorAll("#langSwitch button");
       for (var i = 0; i < btns.length; i++) {
         btns[i].classList.toggle("on", btns[i].dataset.l === localStorage.getItem("talezon_lang") || (btns[i].dataset.l === "auto" && !localStorage.getItem("talezon_lang")));
       }
       document.getElementById("tbBio").href = "./bio.html?lang=" + currentLang;
     }
+
     function openStage(item, autoplay, el) {
       if (autoplay === undefined) autoplay = true;
       activeStageItem = item;
@@ -766,109 +762,171 @@ sessizlik dengesi</h3>
       document.getElementById("stageDesc").textContent = item.subtitle || "Talezon TV";
       document.getElementById("stageYtLink").href = item.youtube || "#";
     }
+
     function renderSides() {
       var left = document.getElementById("leftTales");
       var right = document.getElementById("rightTales");
       left.innerHTML = "";
       right.innerHTML = "";
-      tales.slice ```
-        var card = document.createElement("div");
-        card.className = "side-tale";
-        card.onclick = function(){ openStage(item, true, card); };
-        card.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.category + '</small></div>';
-        left.appendChild(card);
+      tales.slice(0, 2).forEach(function(item) {
+        var d = document.createElement("div");
+        d.className = "side-tale";
+        d.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.category + '</small></div>';
+        d.onclick = function() { openStage(item, true, d); };
+        left.appendChild(d);
       });
-      tales.slice(8, 16).forEach(function(item){
-        var card = document.createElement("div");
-        card.className = "side-tale";
-        card.onclick = function(){ openStage(item, true, card); };
-        card.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.category + '</small></div>';
-        right.appendChild(card);
+      tales.slice(2, 4).forEach(function(item) {
+        var d = document.createElement("div");
+        d.className = "side-tale";
+        d.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.category + '</small></div>';
+        d.onclick = function() { openStage(item, true, d); };
+        right.appendChild(d);
       });
     }
-    function renderGrid(){
-      var grid = document.getElementById("songGrid");
-      var searchVal = document.getElementById("searchInput").value.toLowerCase();
-      var catVal = document.getElementById("catFilter").value;
+
+    function renderNews() {
+      var grid = document.getElementById("newsGrid");
       grid.innerHTML = "";
-      var filtered = tales.filter(function(item){
-        var matchSearch = item.title.toLowerCase().includes(searchVal);
-        var matchCat = (catVal === "ALL" || item.category === catVal);
-        return matchSearch && matchCat;
-      });
-      filtered.forEach(function(item){
+      NEWS.slice(0, 3).forEach(function(n) {
         var card = document.createElement("article");
-        card.className = "song-card";
-        card.innerHTML =
-          '<img src="' + thumb(item) + '" alt="' + item.title + '" onclick="openStage(tales.find(x=>x.title===\'' + item.title + '\'),true,this.parentElement)" />' +
-          '<div class="song-card-body">' +
-            '<span class="song-lang">' + item.category + '</span>' +
-            '<strong>' + item.title + '</strong>' +
-            '<div class="song-actions">' +
-              '<button class="play-mini" onclick="openStage(tales.find(x=>x.title===\'' + item.title + '\'),true,this.parentElement.parentElement)">Sahneye Al</button>' +
-              '<button class="lyric-mini" onclick="openLyrics(\'' + item.title + '\')">Sözler</button>' +
-              '<a class="song-link" href="' + item.youtube + '" target="_blank">YouTube →</a>' +
-            '</div>' +
-          '</div>';
+        card.className = "news-card";
+        card.innerHTML = '<img src="' + n.img + '" alt="' + n.title + '" /><div class="news-card-body"><span class="news-cat">' + n.cat + '</span><h3>' + n.title + '</h3><p>' + n.summary + '</p></div>';
+        card.onclick = function() {
+          document.getElementById("newsModalTitle").textContent = n.title;
+          document.getElementById("newsModalBody").textContent = n.body;
+          document.getElementById("newsModal").classList.add("open");
+        };
         grid.appendChild(card);
       });
+    }
+
+    function renderSongs() {
+      var q = document.getElementById("searchInput").value.trim().toLowerCase();
+      var cat = document.getElementById("catFilter").value;
+      var filtered = tales.filter(function(x) {
+        return (cat === "ALL" || x.category === cat) && (!q || x.title.toLowerCase().indexOf(q) !== -1);
+      });
       document.getElementById("songCount").textContent = filtered.length;
+      var grid = document.getElementById("songGrid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:#5c636d;font-family:system-ui;font-size:14px">' + UI[currentLang].noSong + '</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(function(x, i) {
+        return '<article class="song-card" data-idx="' + i + '">'
+          + '<img src="' + thumb(x) + '" alt="' + x.title + '" data-idx="' + i + '" />'
+          + '<div class="song-card-body">'
+          + '<span class="song-lang">' + x.category + '</span>'
+          + '<strong>' + x.title + '</strong>'
+          + '<div class="song-actions">'
+          + '<button class="play-mini" type="button" data-idx="' + i + '">' + UI[currentLang].onStage + '</button>'
+          + '<button class="lyric-mini" type="button" data-idx="' + i + '">' + UI[currentLang].lyricsBtn + '</button>'
+          + '<a class="song-link" href="' + x.youtube + '" target="_blank" rel="noopener">YouTube →</a>'
+          + '</div></div></article>';
+      }).join("");
+      var els = grid.querySelectorAll("img[data-idx], button[data-idx]");
+      for (var i = 0; i < els.length; i++) {
+        els[i].onclick = function(ev) {
+          var idx = Number(this.dataset.idx);
+          var item = filtered[idx];
+          if (this.classList.contains("lyric-mini")) {
+            ev.stopPropagation();
+            openLyrics(item);
+          } else {
+            openStage(item, true, null);
+            document.getElementById("stageHero").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        };
+      }
     }
-    function closeYt(){
-      document.getElementById("ytModal").classList.remove("open");
-      document.getElementById("ytIframe").src = "";
+
+    function init() {
+      var saved = localStorage.getItem("talezon_lang");
+      currentLang = saved && UI[saved] ? saved : "tr";
+      var nav = (navigator.language || "tr").toLowerCase().split("-")[0];
+      if (!saved && UI[nav]) currentLang = nav;
+      defaultLang = currentLang;
+      rebuildTales();
+      applyUI();
+      renderSides();
+      renderNews();
+      renderSongs();
+      var def = tales.filter(function(tr) { return tr.yt_id || tr.playlist_id; })[0] || tales[0];
+      if (def) openStage(def, false, null);
     }
-    function openYt(url, title){
-      var ytid = ytIdFromUrl(url);
-      if(!ytid) return;
-      document.getElementById("ytModalTitle").textContent = title;
-      document.getElementById("ytIframe").src = "https://www.youtube.com/embed/" + ytid + "?autoplay=1&rel=0";
-      document.getElementById("ytModalExternal").href = url;
+
+    document.getElementById("searchInput").oninput = renderSongs;
+    document.getElementById("catFilter").onchange = renderSongs;
+
+    document.getElementById("langSwitch").addEventListener("click", function(e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.l === "auto") {
+        localStorage.removeItem("talezon_lang");
+        var nav = (navigator.language || "tr").toLowerCase().split("-")[0];
+        currentLang = UI[nav] ? nav : "tr";
+      } else {
+        currentLang = b.dataset.l;
+        localStorage.setItem("talezon_lang", currentLang);
+      }
+      defaultLang = currentLang;
+      rebuildTales();
+      applyUI();
+      renderSides();
+      renderSongs();
+      var def = tales.filter(function(tr) { return tr.yt_id || tr.playlist_id; })[0] || tales[0];
+      if (def) openStage(def, false, null);
+    });
+
+    document.getElementById("stageLyricBtn").addEventListener("click", function() {
+      if (activeStageItem) openLyrics(activeStageItem);
+    });
+
+    init();
+
+    function openYt(track) {
+      if (!track || !track.youtube) return;
+      document.getElementById("ytModalTitle").textContent = track.title + " (" + track.category + ")";
+      document.getElementById("ytModalExternal").href = track.youtube;
+      var iframe = document.getElementById("ytIframe");
+      iframe.src = embedSrc(track, true) || "";
       document.getElementById("ytModal").classList.add("open");
     }
-    function closeLyrics(){
-      document.getElementById("lyricsModal").classList.remove("open");
-    }
-    function openLyrics(title){
-      document.getElementById("lyricsModalTitle").textContent = title;
-      document.getElementById("lyricsContent").textContent = UI[currentLang].lyricsMissing;
+    function closeYt() { document.getElementById("ytModal").classList.remove("open"); document.getElementById("ytIframe").src = ""; }
+
+    function openLyrics(track) {
+      if (!track) return;
+      document.getElementById("lyricsModalTitle").textContent = track.title + " — " + UI[currentLang].lyricsTitle;
+      document.getElementById("lyricsContent").textContent = "...";
       document.getElementById("lyricsModal").classList.add("open");
+      var slug = String(track.title || "").toLowerCase()
+        .replace(/[çğıöşü]/g, function(c){ return "cgiosu"["çğıöşü".indexOf(c)]; })
+        .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      var files = ["lyrics/" + slug + ".txt", "lyrics/" + track.yt_id + ".txt"];
+      (function tryNext(i) {
+        if (i >= files.length) {
+          document.getElementById("lyricsContent").textContent = UI[currentLang].lyricsMissing;
+          return;
+        }
+        fetch(files[i]).then(function(res) {
+          if (!res.ok) throw new Error("not found");
+          return res.text();
+        }).then(function(txt) {
+          document.getElementById("lyricsContent").textContent = txt;
+        }).catch(function() { tryNext(i + 1); });
+      })(0);
     }
-    function closeNews(){
-      document.getElementById("newsModal").classList.remove("open");
-    }
-    function openNews(index){
-      var n = NEWS[index];
-      if(!n) return;
-      document.getElementById("newsModalTitle").textContent = n.title;
-      document.getElementById("newsModalBody").textContent = n.body;
-      document.getElementById("newsModal").classList.add("open");
-    }
-    function setLanguage(lang){
-      if(lang === "auto"){
-        localStorage.removeItem("talezon_lang");
-      }else{
-        localStorage.setItem("talezon_lang", lang);
-      }
-      currentLang = (lang === "auto") ? defaultLang : lang;
-      applyUI();
-    }
-    window.onload = function(){
-      rebuildTales();
-      renderSides();
-      renderGrid();
-      applyUI();
-      document.getElementById("searchInput").oninput = renderGrid;
-      document.getElementById("catFilter").onchange = renderGrid;
-      var langButtons = document.querySelectorAll("#langSwitch button");
-      for(var b=0;b<langButtons.length;b++){
-        langButtons[b].onclick = function(){ setLanguage(this.dataset.l); };
-      }
-      document.querySelectorAll(".news-card").forEach(function(nc, i){
-        nc.onclick = function(){ openNews(i); };
-      });
-    };
+    function closeLyrics() { document.getElementById("lyricsModal").classList.remove("open"); }
+    function closeNews() { document.getElementById("newsModal").classList.remove("open"); }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") { closeYt(); closeLyrics(); closeNews(); }
+    });
+
+    window.openYt = openYt;
+    window.closeYt = closeYt;
+    window.closeLyrics = closeLyrics;
+    window.closeNews = closeNews;
   </script>
 </body>
 </html>
-```
